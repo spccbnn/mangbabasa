@@ -1,0 +1,3708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>ReadLog — Philippine Nature Reading Tracker</title>
+  <link id="manifest-link" rel="manifest" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #273549;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-dim: rgba(56, 189, 248, 0.14);
+      --green: #10b981;
+      --green-dim: rgba(16, 185, 129, 0.14);
+      --amber: #f59e0b;
+      --amber-dim: rgba(245, 158, 11, 0.14);
+      --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.14);
+      --cyan: #06b6d4;
+      --cyan-dim: rgba(6, 182, 212, 0.16);
+      --violet: #a78bfa;
+      --violet-dim: rgba(167, 139, 250, 0.16);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding: 14px 14px 92px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    h1 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Main Tabs: Tracker / Puno / Ibon / Bukid / Dagat / Kulisap */
+    .main-tabs {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px;
+      border-radius: 12px;
+      gap: 2px;
+      margin-bottom: 12px;
+    }
+
+    .main-tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 7px 2px;
+      border-radius: 9px;
+      font-size: 0.64rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      white-space: nowrap;
+      min-width: 0;
+    }
+
+    .main-tab-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      margin-bottom: 12px;
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    /* Companion Toolbar */
+    .companion-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      margin-bottom: 10px;
+      background: var(--surface-2);
+      padding: 7px 8px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      flex-wrap: wrap;
+    }
+
+    .kind-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .kind-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 4px 6px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .kind-btn.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .species-picker {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-left: auto;
+    }
+
+    .species-picker label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .species-select {
+      width: auto;
+      min-width: 132px;
+      padding: 5px 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .tree-hero {
+      display: grid;
+      grid-template-columns: 138px 1fr;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .tree-stage-box {
+      background: radial-gradient(circle at 50% 82%, rgba(16, 185, 129, 0.18), rgba(15, 23, 42, 0.94));
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      border-radius: 12px;
+      height: 146px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 8px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .tree-stage-box.bird-mode {
+      background: radial-gradient(circle at 50% 72%, rgba(56, 189, 248, 0.18), rgba(15, 23, 42, 0.94));
+      border-color: rgba(56, 189, 248, 0.32);
+    }
+
+    .tree-stage-box.farm-mode {
+      background: radial-gradient(circle at 50% 82%, rgba(245, 158, 11, 0.18), rgba(15, 23, 42, 0.94));
+      border-color: rgba(245, 158, 11, 0.32);
+    }
+
+    .tree-stage-box.aqua-mode {
+      background: radial-gradient(circle at 50% 62%, rgba(6, 182, 212, 0.24), rgba(8, 30, 54, 0.96));
+      border-color: rgba(6, 182, 212, 0.4);
+    }
+
+    .tree-stage-box.insect-mode {
+      background: radial-gradient(circle at 50% 72%, rgba(167, 139, 250, 0.2), rgba(19, 17, 43, 0.95));
+      border-color: rgba(167, 139, 250, 0.36);
+    }
+
+    .tree-stage-tag {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      font-size: 0.56rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      color: var(--green);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      max-width: 126px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      z-index: 2;
+    }
+
+    .tree-stage-box.bird-mode .tree-stage-tag {
+      color: var(--accent);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .tree-stage-box.farm-mode .tree-stage-tag {
+      color: var(--amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .tree-stage-box.aqua-mode .tree-stage-tag {
+      color: #67e8f9;
+      border-color: rgba(6, 182, 212, 0.45);
+    }
+
+    .tree-stage-box.insect-mode .tree-stage-tag {
+      color: #c4b5fd;
+      border-color: rgba(167, 139, 250, 0.45);
+    }
+
+    /* Keyframe Animations */
+    @keyframes swayGentle {
+      0%, 100% { transform: rotate(-1.5deg); }
+      50% { transform: rotate(1.5deg); }
+    }
+
+    @keyframes floatBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
+    }
+
+    @keyframes swimWave {
+      0%, 100% { transform: translateX(-2px) translateY(0px); }
+      50% { transform: translateX(2.5px) translateY(-2.5px); }
+    }
+
+    @keyframes wingFlutter {
+      0%, 100% { transform: scaleY(1); }
+      50% { transform: scaleY(0.86); }
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.45; }
+      50% { opacity: 1; }
+    }
+
+    .anim-sway {
+      transform-box: fill-box;
+      transform-origin: 50% 100%;
+      animation: swayGentle 3.8s ease-in-out infinite;
+    }
+
+    .anim-float {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: floatBob 2.8s ease-in-out infinite;
+    }
+
+    .anim-swim {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: swimWave 2.6s ease-in-out infinite;
+    }
+
+    .anim-wing {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: wingFlutter 1.4s ease-in-out infinite;
+    }
+
+    .anim-glow {
+      animation: glowPulse 1.8s ease-in-out infinite;
+    }
+
+    .tree-info-col {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .streak-mini-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .stat-pill {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 8px 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .stat-label {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .stat-val {
+      font-size: 1.05rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .daily-goal-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 9px 10px;
+    }
+
+    .daily-goal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      gap: 6px;
+    }
+
+    .daily-goal-inline {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 7px;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .inline-num-input {
+      width: 58px;
+      padding: 4px 6px;
+      font-size: 0.78rem;
+      border-radius: 7px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-align: center;
+      font-weight: 700;
+    }
+
+    .progress-wrap {
+      background: var(--surface);
+      height: 8px;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      width: 0%;
+      transition: width 0.25s linear;
+    }
+
+    /* Collection Tab Styles */
+    .forest-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .forest-stat {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .forest-grove-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .grove-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .grove-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 9px;
+      gap: 8px;
+    }
+
+    .grove-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grove-count-pill {
+      font-size: 0.58rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      background: var(--green-dim);
+      color: var(--green);
+    }
+
+    .grove-count-pill.bird-pill {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .grove-count-pill.farm-pill {
+      background: var(--amber-dim);
+      color: var(--amber);
+    }
+
+    .grove-count-pill.aqua-pill {
+      background: var(--cyan-dim);
+      color: #67e8f9;
+    }
+
+    .grove-count-pill.insect-pill {
+      background: var(--violet-dim);
+      color: #c4b5fd;
+    }
+
+    .grove-trees-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.14), rgba(15, 23, 42, 0.85));
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      border-radius: 10px;
+      padding: 10px;
+      min-height: 92px;
+      align-items: flex-end;
+    }
+
+    .grove-trees-strip.aviary-strip {
+      background: radial-gradient(circle at 50% 85%, rgba(56, 189, 248, 0.14), rgba(15, 23, 42, 0.85));
+      border-color: rgba(56, 189, 248, 0.24);
+    }
+
+    .grove-trees-strip.pasture-strip {
+      background: radial-gradient(circle at 50% 88%, rgba(245, 158, 11, 0.14), rgba(15, 23, 42, 0.85));
+      border-color: rgba(245, 158, 11, 0.24);
+    }
+
+    .grove-trees-strip.marine-strip {
+      background: radial-gradient(circle at 50% 65%, rgba(6, 182, 212, 0.18), rgba(8, 26, 48, 0.9));
+      border-color: rgba(6, 182, 212, 0.32);
+    }
+
+    .grove-trees-strip.insect-strip {
+      background: radial-gradient(circle at 50% 75%, rgba(167, 139, 250, 0.16), rgba(19, 17, 43, 0.9));
+      border-color: rgba(167, 139, 250, 0.32);
+    }
+
+    .mini-tree-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 9px;
+      padding: 6px 7px 5px;
+      min-width: 74px;
+    }
+
+    .mini-tree-goal {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--amber);
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-tree-date {
+      font-size: 0.62rem;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Timer Section */
+    .session-goal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 0.76rem;
+    }
+
+    .session-goal-inputs {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .timer-display {
+      text-align: center;
+      padding: 6px 0 12px;
+    }
+
+    .timer-clock {
+      font-size: 2.75rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      color: var(--text);
+    }
+
+    .timer-clock.running {
+      color: var(--green);
+    }
+
+    .timer-clock.goal-hit {
+      color: var(--amber);
+    }
+
+    .timer-meta {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      min-height: 18px;
+    }
+
+    .session-prog-wrap {
+      background: var(--surface-2);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 8px auto 2px;
+      max-width: 260px;
+    }
+
+    .session-prog-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.25s linear;
+    }
+
+    .timer-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 11px 14px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+
+    .btn-sm {
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      border-radius: 8px;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--green);
+      color: #042f2e;
+    }
+
+    .btn-pause {
+      background: var(--amber);
+      color: #451a03;
+    }
+
+    .btn-stop {
+      background: var(--accent);
+      color: #082f49;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.15);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+
+    .btn:disabled {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* Bookshelf / Library Section */
+    .bookshelf-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .book-card {
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 11px;
+      padding: 11px 12px;
+    }
+
+    .book-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .book-name {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .book-author {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 1px;
+    }
+
+    .book-meta {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .book-pct {
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-block;
+      font-size: 0.65rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 5px;
+    }
+
+    .status-reading {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .status-havent_read {
+      background: rgba(148, 163, 184, 0.16);
+      color: #cbd5e1;
+    }
+
+    .status-dnf {
+      background: var(--red-dim);
+      color: #fca5a5;
+    }
+
+    .book-prog-wrap {
+      background: var(--surface);
+      height: 6px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 7px 0 6px;
+    }
+
+    .book-prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--green));
+      transition: width 0.25s ease;
+    }
+
+    .book-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      gap: 6px;
+    }
+
+    .book-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .link-btn {
+      background: transparent;
+      border: none;
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+      padding: 2px 4px;
+    }
+
+    .link-btn.danger {
+      color: #fca5a5;
+    }
+
+    /* Tallies Tabs & Line Chart */
+    .timeframe-tabs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: var(--surface-2);
+      padding: 4px;
+      border-radius: 10px;
+      gap: 4px;
+      margin-bottom: 12px;
+    }
+
+    .tf-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 7px 4px;
+      border-radius: 7px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tf-btn.active {
+      background: var(--surface);
+      color: var(--accent);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .chart-card-box {
+      background: var(--surface-2);
+      border-radius: 11px;
+      padding: 10px 10px 8px;
+      margin-bottom: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+    }
+
+    .chart-top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .chart-metric-toggle {
+      display: inline-flex;
+      background: var(--surface);
+      border-radius: 7px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .metric-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .metric-btn.active {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .chart-svg-wrap {
+      width: 100%;
+      height: 145px;
+      position: relative;
+    }
+
+    .chart-svg-wrap svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+      overflow: visible;
+    }
+
+    .tally-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .tally-box {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 11px;
+    }
+
+    .tally-box .k {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .tally-box .v {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-top: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tally-box .s {
+      font-size: 0.7rem;
+      color: var(--text-muted);
+      margin-top: 1px;
+    }
+
+    /* Breakdown Bar */
+    .dist-row {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .dist-chip {
+      flex: 1;
+      background: var(--surface-2);
+      border-radius: 9px;
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .dist-chip .lbl {
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      display: block;
+    }
+
+    .dist-chip .val {
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Forms & Inputs */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    input, select {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 10px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      width: 100%;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .chip-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .choice-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 10px;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .choice-chip.selected {
+      background: var(--accent-dim);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Session History */
+    .session-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .session-item {
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .session-main {
+      min-width: 0;
+    }
+
+    .session-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .session-sub {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .session-badges {
+      display: flex;
+      gap: 5px;
+      margin-top: 4px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      font-size: 0.66rem;
+      padding: 2px 6px;
+      border-radius: 5px;
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .badge.green {
+      background: var(--green-dim);
+      color: var(--green);
+    }
+
+    .badge.blue {
+      background: var(--accent-dim);
+      color: var(--accent);
+    }
+
+    .session-right {
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .session-dur {
+      font-size: 0.92rem;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .del-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      cursor: pointer;
+      margin-top: 4px;
+      padding: 2px 4px;
+    }
+
+    .del-btn:hover {
+      color: var(--red);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 50;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 500px;
+      padding: 16px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 18px 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-badge">R</div>
+      <div>
+        <h1>ReadLog</h1>
+        <div class="subtitle" id="header-date">Philippine Nature Tracker</div>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button class="icon-btn" id="open-manual-btn">+ Manual</button>
+      <button class="icon-btn" id="open-settings-btn">Goals & Backup</button>
+    </div>
+  </header>
+
+  <nav class="main-tabs" id="main-tabs">
+    <button type="button" class="main-tab-btn active" data-tab="tracker">
+      <span>Tracker</span>
+    </button>
+    <button type="button" class="main-tab-btn" data-tab="puno">
+      <span>Puno</span>
+      <span class="grove-count-pill" id="header-puno-count">0</span>
+    </button>
+    <button type="button" class="main-tab-btn" data-tab="ibon">
+      <span>Ibon</span>
+      <span class="grove-count-pill bird-pill" id="header-ibon-count">0</span>
+    </button>
+    <button type="button" class="main-tab-btn" data-tab="bukid">
+      <span>Bukid</span>
+      <span class="grove-count-pill farm-pill" id="header-bukid-count">0</span>
+    </button>
+    <button type="button" class="main-tab-btn" data-tab="dagat">
+      <span>Dagat</span>
+      <span class="grove-count-pill aqua-pill" id="header-dagat-count">0</span>
+    </button>
+    <button type="button" class="main-tab-btn" data-tab="kulisap">
+      <span>Kulisap</span>
+      <span class="grove-count-pill insect-pill" id="header-kulisap-count">0</span>
+    </button>
+  </nav>
+
+  <!-- TAB 1: TRACKER -->
+  <div id="tab-tracker" class="tab-panel active">
+    <section class="card">
+      <div class="companion-toolbar">
+        <div class="kind-toggle" id="companion-kind-toggle">
+          <button type="button" class="kind-btn active" data-kind="puno">Puno</button>
+          <button type="button" class="kind-btn" data-kind="ibon">Ibon</button>
+          <button type="button" class="kind-btn" data-kind="bukid">Bukid</button>
+          <button type="button" class="kind-btn" data-kind="dagat">Dagat</button>
+          <button type="button" class="kind-btn" data-kind="kulisap">Kulisap</button>
+        </div>
+        <div class="species-picker">
+          <label for="companion-species-select" id="species-picker-label">Puno</label>
+          <select id="companion-species-select" class="species-select"></select>
+        </div>
+      </div>
+
+      <div class="tree-hero">
+        <div class="tree-stage-box" id="companion-stage-box">
+          <span class="tree-stage-tag" id="companion-stage-label">1. Binhi</span>
+          <svg id="companion-svg" viewBox="0 0 130 120" width="124" height="118" aria-label="Philippine companion growth"></svg>
+        </div>
+
+        <div class="tree-info-col">
+          <div class="streak-mini-row">
+            <div class="stat-pill">
+              <span class="stat-label">Current Streak</span>
+              <span class="stat-val" id="current-streak" style="color: var(--amber);">0d</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-label">Best Streak</span>
+              <span class="stat-val" id="best-streak">0d</span>
+            </div>
+          </div>
+
+          <div class="daily-goal-box">
+            <div class="daily-goal-top">
+              <span class="stat-label" id="daily-goal-title" style="font-weight:700; color:var(--text);">Daily Narra Goal</span>
+              <span class="stat-val" id="today-goal-pct" style="font-size:0.95rem; color: var(--green);">0%</span>
+            </div>
+            <div class="progress-wrap">
+              <div class="progress-fill" id="today-progress-bar"></div>
+            </div>
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:6px;">
+              <span class="subtitle" id="today-goal-text">0m / 60m</span>
+              <div class="daily-goal-inline" style="margin-top:0;">
+                <span>Goal:</span>
+                <input type="number" id="quick-daily-mins" class="inline-num-input" min="1" max="720" value="60" />
+                <span>min</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Session Timer -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Live Reading Timer</span>
+        <span class="subtitle" id="timer-status-badge">Ready</span>
+      </div>
+
+      <div class="session-goal-bar">
+        <span style="color: var(--text-muted); font-weight: 600;">Session Target</span>
+        <div class="session-goal-inputs">
+          <input type="number" id="session-target-mins" class="inline-num-input" min="0" max="600" value="20" />
+          <span style="color: var(--text-muted);">min</span>
+          <span id="session-goal-status" style="margin-left:6px; font-weight:700; color:var(--accent);">20m left</span>
+        </div>
+      </div>
+
+      <div class="timer-display">
+        <div class="timer-clock" id="timer-clock">00:00:00</div>
+        <div class="session-prog-wrap" id="session-prog-wrap">
+          <div class="session-prog-fill" id="session-prog-fill"></div>
+        </div>
+        <div class="timer-meta" id="timer-started-label">Tap Start when you open your book</div>
+      </div>
+
+      <div class="timer-controls">
+        <button class="btn btn-primary" id="btn-start-pause">Start Reading</button>
+        <button class="btn btn-stop" id="btn-finish" disabled>Finish & Log</button>
+      </div>
+    </section>
+
+    <!-- My Bookshelf -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">My Bookshelf</span>
+        <button class="btn btn-secondary btn-sm" id="open-add-book-btn">+ Add Book</button>
+      </div>
+      <div class="bookshelf-list" id="bookshelf-list"></div>
+    </section>
+
+    <!-- Multi-Timeframe Tallies + Line Graph -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Reading Tallies</span>
+        <span class="subtitle" id="tally-range-label">Today</span>
+      </div>
+
+      <div class="timeframe-tabs" id="timeframe-tabs">
+        <button class="tf-btn active" data-tf="day">Day</button>
+        <button class="tf-btn" data-tf="week">Week</button>
+        <button class="tf-btn" data-tf="month">Month</button>
+        <button class="tf-btn" data-tf="year">Year</button>
+        <button class="tf-btn" data-tf="all">All-Time</button>
+      </div>
+
+      <div class="chart-card-box">
+        <div class="chart-top-bar">
+          <span class="subtitle" id="chart-caption" style="font-weight:600;">Cumulative Minutes Today</span>
+          <div class="chart-metric-toggle" id="chart-metric-toggle">
+            <button type="button" class="metric-btn active" data-metric="minutes">Minutes</button>
+            <button type="button" class="metric-btn" data-metric="pages">Pages</button>
+          </div>
+        </div>
+        <div class="chart-svg-wrap" id="tally-line-chart"></div>
+      </div>
+
+      <div class="tally-grid">
+        <div class="tally-box">
+          <div class="k">Total Time Read</div>
+          <div class="v" id="tally-time" style="color: var(--accent);">0m</div>
+          <div class="s" id="tally-sessions">0 sessions</div>
+        </div>
+        <div class="tally-box">
+          <div class="k">Pages Read</div>
+          <div class="v" id="tally-pages" style="color: var(--green);">0</div>
+          <div class="s" id="tally-pace">0.0 pages/hr</div>
+        </div>
+        <div class="tally-box">
+          <div class="k">Avg Session</div>
+          <div class="v" id="tally-avg">0m</div>
+          <div class="s" id="tally-focus">Avg focus: —</div>
+        </div>
+        <div class="tally-box">
+          <div class="k">Daily Average</div>
+          <div class="v" id="tally-daily-avg">0m</div>
+          <div class="s" id="tally-active-days">0 active days</div>
+        </div>
+      </div>
+
+      <div class="dist-row" id="time-of-day-row">
+        <div class="dist-chip"><span class="lbl">Morning</span><span class="val" id="tod-morning">0m</span></div>
+        <div class="dist-chip"><span class="lbl">Afternoon</span><span class="val" id="tod-afternoon">0m</span></div>
+        <div class="dist-chip"><span class="lbl">Evening</span><span class="val" id="tod-evening">0m</span></div>
+        <div class="dist-chip"><span class="lbl">Night</span><span class="val" id="tod-night">0m</span></div>
+      </div>
+    </section>
+
+    <!-- Recent Sessions -->
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Recent Sessions</span>
+        <span class="subtitle" id="total-logged-count">0 total</span>
+      </div>
+      <div class="session-list" id="session-list"></div>
+    </section>
+  </div>
+
+  <!-- TAB 2: MGA PUNO -->
+  <div id="tab-puno" class="tab-panel">
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Mga Puno — Gubat</span>
+        <span class="subtitle">100% Goal = Magulang na Puno</span>
+      </div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Magulang na Puno</span>
+          <span class="stat-val" id="puno-total" style="color: var(--green);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Mga Uri</span>
+          <span class="stat-val" id="puno-species-count" style="color: var(--accent);">0 / 5</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Time</span>
+          <span class="stat-val" id="puno-goal-time" style="color: var(--amber);">0m</span>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Koleksyon ng Mga Puno</span>
+        <span class="subtitle" id="puno-subtitle">0 puno</span>
+      </div>
+      <div class="forest-grove-list" id="puno-grove-list"></div>
+    </section>
+  </div>
+
+  <!-- TAB 3: MGA IBON -->
+  <div id="tab-ibon" class="tab-panel">
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Mga Ibon — Himpapawid</span>
+        <span class="subtitle">100% Goal = Magulang na Ibon</span>
+      </div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Magulang na Ibon</span>
+          <span class="stat-val" id="ibon-total" style="color: var(--accent);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Mga Uri</span>
+          <span class="stat-val" id="ibon-species-count" style="color: var(--green);">0 / 5</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Time</span>
+          <span class="stat-val" id="ibon-goal-time" style="color: var(--amber);">0m</span>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Koleksyon ng Mga Ibon</span>
+        <span class="subtitle" id="ibon-subtitle">0 ibon</span>
+      </div>
+      <div class="forest-grove-list" id="ibon-grove-list"></div>
+    </section>
+  </div>
+
+  <!-- TAB 4: MGA HAYOP SA BUKID -->
+  <div id="tab-bukid" class="tab-panel">
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Mga Hayop sa Bukid</span>
+        <span class="subtitle">100% Goal = Adult</span>
+      </div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Adult sa Bukid</span>
+          <span class="stat-val" id="bukid-total" style="color: var(--amber);">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Mga Uri</span>
+          <span class="stat-val" id="bukid-species-count" style="color: var(--green);">0 / 5</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Time</span>
+          <span class="stat-val" id="bukid-goal-time" style="color: var(--accent);">0m</span>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Koleksyon sa Bukid</span>
+        <span class="subtitle" id="bukid-subtitle">0 hayop</span>
+      </div>
+      <div class="forest-grove-list" id="bukid-grove-list"></div>
+    </section>
+  </div>
+
+  <!-- TAB 5: MGA HAYOP DAGAT -->
+  <div id="tab-dagat" class="tab-panel">
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Mga Hayop Dagat</span>
+        <span class="subtitle">100% Goal = Adult</span>
+      </div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Adult sa Dagat</span>
+          <span class="stat-val" id="dagat-total" style="color: #67e8f9;">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Mga Uri</span>
+          <span class="stat-val" id="dagat-species-count" style="color: var(--green);">0 / 5</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Time</span>
+          <span class="stat-val" id="dagat-goal-time" style="color: var(--amber);">0m</span>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Koleksyon sa Dagat</span>
+        <span class="subtitle" id="dagat-subtitle">0 hayop dagat</span>
+      </div>
+      <div class="forest-grove-list" id="dagat-grove-list"></div>
+    </section>
+  </div>
+
+  <!-- TAB 6: MGA INSEKTO -->
+  <div id="tab-kulisap" class="tab-panel">
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Mga Insekto</span>
+        <span class="subtitle">100% Goal = Adult</span>
+      </div>
+      <div class="forest-summary-grid">
+        <div class="forest-stat">
+          <span class="stat-label">Adult na Insekto</span>
+          <span class="stat-val" id="kulisap-total" style="color: #c4b5fd;">0</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Mga Uri</span>
+          <span class="stat-val" id="kulisap-species-count" style="color: var(--green);">0 / 5</span>
+        </div>
+        <div class="forest-stat">
+          <span class="stat-label">Goal Time</span>
+          <span class="stat-val" id="kulisap-goal-time" style="color: var(--amber);">0m</span>
+        </div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="card-header">
+        <span class="card-title">Koleksyon ng Mga Insekto</span>
+        <span class="subtitle" id="kulisap-subtitle">0 insekto</span>
+      </div>
+      <div class="forest-grove-list" id="kulisap-grove-list"></div>
+    </section>
+  </div>
+
+  <!-- Finish / Manual Log Modal -->
+  <div class="modal-backdrop" id="log-modal">
+    <div class="modal">
+      <div class="modal-title">
+        <span id="log-modal-heading">Log Reading Session</span>
+        <button class="icon-btn" id="close-log-modal">✕</button>
+      </div>
+      <form id="session-form" class="form-grid">
+        <div class="form-group">
+          <label for="inp-date">Date</label>
+          <input type="date" id="inp-date" required />
+        </div>
+        <div class="form-group">
+          <label for="inp-start">Start Time</label>
+          <input type="time" id="inp-start" required />
+        </div>
+        <div class="form-group">
+          <label for="inp-duration">Duration (minutes)</label>
+          <input type="number" id="inp-duration" min="1" max="1440" step="1" required />
+        </div>
+        <div class="form-group">
+          <label for="inp-pages">Pages Read</label>
+          <input type="number" id="inp-pages" min="0" max="5000" step="1" placeholder="e.g. 12" />
+        </div>
+        <div class="form-group">
+          <label for="inp-book-select">Book (Most Recent First)</label>
+          <select id="inp-book-select"></select>
+        </div>
+        <div class="form-group">
+          <label for="inp-chapter">Chapter (manual)</label>
+          <input type="text" id="inp-chapter" placeholder="e.g. Ch. 4 or 12" />
+        </div>
+        <div class="form-group full">
+          <label>Trigger / Context</label>
+          <div class="chip-group" id="context-chips">
+            <button type="button" class="choice-chip selected" data-val="Morning Reading">Morning Reading</button>
+            <button type="button" class="choice-chip" data-val="Afternoon Reading">Afternoon Reading</button>
+            <button type="button" class="choice-chip" data-val="Night Reading">Night Reading</button>
+            <button type="button" class="choice-chip" data-val="Habit Anchor">Habit Anchor</button>
+            <button type="button" class="choice-chip" data-val="Replaced Scrolling">Replaced Scrolling</button>
+            <button type="button" class="choice-chip" data-val="Break / Downtime">Break / Downtime</button>
+            <button type="button" class="choice-chip" data-val="Before Sleep">Before Sleep</button>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="inp-format">Format</label>
+          <select id="inp-format">
+            <option value="Physical">Physical Book</option>
+            <option value="E-Reader">E-Reader / Kindle</option>
+            <option value="Phone / Tablet">Phone / Tablet</option>
+            <option value="Audiobook">Audiobook</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="inp-focus">Focus Rating</label>
+          <select id="inp-focus">
+            <option value="3">3 — Deep Focus</option>
+            <option value="2" selected>2 — Normal</option>
+            <option value="1">1 — Distracted</option>
+          </select>
+        </div>
+        <div class="form-group full" style="margin-top: 6px; display: flex; gap: 8px;">
+          <button type="button" class="btn btn-danger" id="btn-discard-timer" style="display:none; flex:1;">Discard</button>
+          <button type="submit" class="btn btn-primary" style="flex:2;">Save Session</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Add / Edit Book Modal -->
+  <div class="modal-backdrop" id="book-modal">
+    <div class="modal">
+      <div class="modal-title">
+        <span id="book-modal-heading">Add Book to Bookshelf</span>
+        <button class="icon-btn" id="close-book-modal">✕</button>
+      </div>
+      <form id="book-form" class="form-grid">
+        <input type="hidden" id="book-edit-id" />
+        <div class="form-group full">
+          <label for="book-title">Book Title</label>
+          <input type="text" id="book-title" required placeholder="e.g. Deep Work" />
+        </div>
+        <div class="form-group">
+          <label for="book-author">Author Name</label>
+          <input type="text" id="book-author" placeholder="e.g. Cal Newport" />
+        </div>
+        <div class="form-group">
+          <label for="book-genre">Genre</label>
+          <input type="text" id="book-genre" list="genre-suggestions" placeholder="e.g. Non-Fiction" />
+          <datalist id="genre-suggestions">
+            <option value="Non-Fiction"></option>
+            <option value="Fiction"></option>
+            <option value="Psychology"></option>
+            <option value="Finance & Trading"></option>
+            <option value="Philosophy"></option>
+            <option value="Sci-Fi / Fantasy"></option>
+          </datalist>
+        </div>
+        <div class="form-group">
+          <label for="book-status">Status</label>
+          <select id="book-status">
+            <option value="reading">Reading</option>
+            <option value="havent_read">Haven't Read</option>
+            <option value="dnf">DNF</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="book-total-chapters">Total Chapters</label>
+          <input type="number" id="book-total-chapters" min="0" max="2000" placeholder="e.g. 16" />
+        </div>
+        <div class="form-group">
+          <label for="book-total-pages">Total Pages in Book</label>
+          <input type="number" id="book-total-pages" min="1" max="10000" required placeholder="e.g. 300" />
+        </div>
+        <div class="form-group">
+          <label for="book-pages-read">Current Page / Pages Read</label>
+          <input type="number" id="book-pages-read" min="0" max="10000" value="0" />
+        </div>
+        <div class="form-group full" style="margin-top: 6px;">
+          <button type="submit" class="btn btn-primary" style="width:100%;">Save Book</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Settings & Backup Modal -->
+  <div class="modal-backdrop" id="settings-modal">
+    <div class="modal">
+      <div class="modal-title">
+        <span>Goals & Offline Backup</span>
+        <button class="icon-btn" id="close-settings-modal">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="set-goal-mins">Daily Goal (minutes)</label>
+          <input type="number" id="set-goal-mins" min="1" max="720" />
+        </div>
+        <div class="form-group">
+          <label for="set-goal-pages">Daily Page Streak Target</label>
+          <input type="number" id="set-goal-pages" min="1" max="500" />
+        </div>
+        <div class="form-group full">
+          <label for="set-session-mins">Default Single-Session Goal (minutes)</label>
+          <input type="number" id="set-session-mins" min="1" max="600" />
+        </div>
+        <div class="form-group full" style="margin-top: 4px;">
+          <button type="button" class="btn btn-primary" id="btn-save-settings">Save Goals</button>
+        </div>
+        <div class="form-group full" style="border-top: 1px solid var(--border); padding-top: 12px; margin-top: 4px;">
+          <label>Data Backup (Stored Locally in Browser)</label>
+          <div style="display:flex; gap:8px; margin-top:4px;">
+            <button type="button" class="btn btn-secondary" id="btn-export-json" style="flex:1;">Export JSON</button>
+            <button type="button" class="btn btn-secondary" id="btn-export-csv" style="flex:1;">Export CSV</button>
+          </div>
+          <div style="margin-top:8px;">
+            <label for="inp-import-json" class="btn btn-secondary" style="width:100%; text-align:center;">Restore from JSON Backup</label>
+            <input type="file" id="inp-import-json" accept=".json" style="display:none;" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // --- PWA Manifest & Service Worker ---
+    (function setupOfflinePWA() {
+      const manifest = {
+        name: "ReadLog Philippine Nature Tracker",
+        short_name: "ReadLog PH",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0b1120",
+        theme_color: "#0f172a",
+        icons: [{
+          src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='40' fill='%230284c7'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-weight='800' font-size='104' fill='white'%3ER%3C/text%3E%3C/svg%3E",
+          sizes: "192x192",
+          type: "image/manifest+json"
+        }]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+      document.getElementById("manifest-link").setAttribute("href", URL.createObjectURL(blob));
+
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        const swCode = `
+          const CACHE = 'readlog-ph-v1';
+          self.addEventListener('install', e => {
+            e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./'])));
+            self.skipWaiting();
+          });
+          self.addEventListener('activate', e => {
+            e.waitUntil(self.clients.claim());
+          });
+          self.addEventListener('fetch', e => {
+            if (e.request.method !== 'GET') return;
+            e.respondWith(
+              caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
+                const copy = res.clone();
+                caches.open(CACHE).then(c => c.put(e.request, copy));
+                return res;
+              }).catch(() => cached))
+            );
+          });
+        `;
+        const swBlob = new Blob([swCode], { type: "application/javascript" });
+        navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+      }
+    })();
+
+    // --- Philippine Species Definitions ---
+    // Every category advances into the next phase every 33.33% (4 phases: 1, 2, 3, 4)
+    const PUNO_SPECIES = [
+      { id: "narra", name: "Narra", groupWord: "Gubat" },
+      { id: "mulawin", name: "Mulawin", groupWord: "Gubat" },
+      { id: "akasya", name: "Akasya", groupWord: "Gubat" },
+      { id: "balete", name: "Balete", groupWord: "Gubat" },
+      { id: "niyog", name: "Niyog", groupWord: "Niyugan" }
+    ];
+    const PUNO_PHASES = ["Binhi", "Punla", "Batang Puno", "Magulang na Puno"];
+
+    const IBON_SPECIES = [
+      { id: "haribon", name: "Haribon", groupWord: "Pugad" },
+      { id: "kalaw", name: "Kalaw", groupWord: "Kawan" },
+      { id: "tandikan", name: "Tandikan", groupWord: "Kawan" },
+      { id: "salaksak", name: "Salaksak", groupWord: "Ilog" },
+      { id: "punalada", name: "Puñalada", groupWord: "Kawan" }
+    ];
+    const IBON_PHASES = ["Itlog", "Inakay", "Batang Ibon", "Magulang na Ibon"];
+
+    // Bukid phases: 1. embryo/egg, 2. newborn/hatchling, 3. weaner/juvenile, 4. adult
+    const BUKID_SPECIES = [
+      {
+        id: "kalabaw",
+        name: "Kalabaw",
+        groupWord: "Kawan",
+        phases: ["Embryo", "Newborn", "Weaner", "Adult"]
+      },
+      {
+        id: "baboy",
+        name: "Baboy",
+        groupWord: "Kulungan",
+        phases: ["Embryo", "Newborn", "Weaner", "Adult"]
+      },
+      {
+        id: "kambing",
+        name: "Kambing",
+        groupWord: "Kawan",
+        phases: ["Embryo", "Newborn", "Weaner", "Adult"]
+      },
+      {
+        id: "itik",
+        name: "Itik",
+        groupWord: "Kawan",
+        phases: ["Itlog", "Hatchling", "Juvenile", "Adult"]
+      },
+      {
+        id: "manok",
+        name: "Manok",
+        groupWord: "Tangkal",
+        phases: ["Itlog", "Hatchling", "Juvenile", "Adult"]
+      }
+    ];
+
+    // Dagat phases: 1. embryo/egg, 2. larva/newborn, 3. juvenile, 4. adult
+    const DAGAT_SPECIES = [
+      {
+        id: "butanding",
+        name: "Butanding",
+        groupWord: "Karagatan",
+        phases: ["Embryo", "Newborn", "Juvenile", "Adult"]
+      },
+      {
+        id: "bangus",
+        name: "Bangus",
+        groupWord: "Punduhan",
+        phases: ["Itlog", "Larva", "Juvenile", "Adult"]
+      },
+      {
+        id: "pawikan",
+        name: "Pawikan",
+        groupWord: "Dalampasigan",
+        phases: ["Itlog", "Newborn", "Juvenile", "Adult"]
+      },
+      {
+        id: "dugong",
+        name: "Dugong",
+        groupWord: "Bakawan",
+        phases: ["Embryo", "Newborn", "Juvenile", "Adult"]
+      },
+      {
+        id: "pugita",
+        name: "Pugita",
+        groupWord: "Bahura",
+        phases: ["Itlog", "Larva", "Juvenile", "Adult"]
+      }
+    ];
+
+    // Kulisap phases: 1. itlog, 2. uod/nimpa, 3. pupa, 4. adult
+    const KULISAP_SPECIES = [
+      {
+        id: "mariposa",
+        name: "Mariposa",
+        groupWord: "Halaman",
+        phases: ["Itlog", "Uod", "Pupa", "Adult"]
+      },
+      {
+        id: "uwang",
+        name: "Uwang",
+        groupWord: "Niyugan",
+        phases: ["Itlog", "Uod", "Pupa", "Adult"]
+      },
+      {
+        id: "pukyutan",
+        name: "Pukyutan",
+        groupWord: "Pukyutan",
+        phases: ["Itlog", "Uod", "Pupa", "Adult"]
+      },
+      {
+        id: "alitaptap",
+        name: "Alitaptap",
+        groupWord: "Kakahuyan",
+        phases: ["Itlog", "Uod", "Pupa", "Adult"]
+      },
+      {
+        id: "sungay_sungayan",
+        name: "Sungay-sungayan",
+        groupWord: "Dahunan",
+        phases: ["Itlog", "Nimpa", "Pupa", "Adult"]
+      }
+    ];
+
+    const ALL_KINDS = ["puno", "ibon", "bukid", "dagat", "kulisap"];
+
+    function getSpeciesListForKind(kind) {
+      if (kind === "ibon") return IBON_SPECIES;
+      if (kind === "bukid") return BUKID_SPECIES;
+      if (kind === "dagat") return DAGAT_SPECIES;
+      if (kind === "kulisap") return KULISAP_SPECIES;
+      return PUNO_SPECIES;
+    }
+
+    function getSpeciesMeta(kind, id) {
+      const list = getSpeciesListForKind(kind);
+      return list.find(s => s.id === id) || list[0];
+    }
+
+    // --- Storage & State ---
+    const STORAGE_KEY = "readlog_ph_v1_data";
+
+    function todayStr(offsetDays = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offsetDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+    }
+
+    function nowTimeStr() {
+      const d = new Date();
+      return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+    }
+
+    function defaultState() {
+      return {
+        settings: {
+          dailyGoalMins: 60,
+          dailyGoalPages: 10,
+          sessionGoalMins: 20,
+          companionKind: "puno",
+          punoSpecies: "narra",
+          ibonSpecies: "haribon",
+          bukidSpecies: "kalabaw",
+          dagatSpecies: "butanding",
+          kulisapSpecies: "mariposa"
+        },
+        dayCompanions: {},
+        books: [
+          {
+            id: "b_default_1",
+            title: "Atomic Habits",
+            author: "James Clear",
+            genre: "Psychology",
+            status: "reading",
+            totalChapters: 20,
+            totalPages: 288,
+            pagesRead: 42,
+            lastReadAt: Date.now()
+          }
+        ],
+        sessions: [],
+        timer: {
+          status: "idle",
+          startedAt: null,
+          startedDate: null,
+          accumulatedMs: 0,
+          lastTickAt: null
+        }
+      };
+    }
+
+    function getDefaultSpeciesForKind(kind) {
+      if (kind === "ibon") return state.settings.ibonSpecies || "haribon";
+      if (kind === "bukid") return state.settings.bukidSpecies || "kalabaw";
+      if (kind === "dagat") return state.settings.dagatSpecies || "butanding";
+      if (kind === "kulisap") return state.settings.kulisapSpecies || "mariposa";
+      return state.settings.punoSpecies || "narra";
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const def = defaultState();
+        const mergedSettings = { ...def.settings, ...(parsed.settings || {}) };
+        if (!ALL_KINDS.includes(mergedSettings.companionKind)) mergedSettings.companionKind = "puno";
+
+        const checkSp = (kind, key, fallback) => {
+          const valid = new Set(getSpeciesListForKind(kind).map(x => x.id));
+          if (!valid.has(mergedSettings[key])) mergedSettings[key] = fallback;
+        };
+        checkSp("puno", "punoSpecies", "narra");
+        checkSp("ibon", "ibonSpecies", "haribon");
+        checkSp("bukid", "bukidSpecies", "kalabaw");
+        checkSp("dagat", "dagatSpecies", "butanding");
+        checkSp("kulisap", "kulisapSpecies", "mariposa");
+
+        return {
+          settings: mergedSettings,
+          dayCompanions: (parsed.dayCompanions && typeof parsed.dayCompanions === "object") ? { ...parsed.dayCompanions } : {},
+          books: Array.isArray(parsed.books) ? parsed.books.map(b => ({
+            ...b,
+            author: b.author || "",
+            totalChapters: Number(b.totalChapters) || 0,
+            lastReadAt: b.lastReadAt || 0
+          })) : def.books,
+          sessions: Array.isArray(parsed.sessions) ? parsed.sessions : [],
+          timer: { ...def.timer, ...(parsed.timer || {}) }
+        };
+      } catch {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeTab = "tracker";
+    let activeTimeframe = "day";
+    let activeChartMetric = "minutes";
+    let modalMode = "manual";
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    }
+
+    function getActiveTodayCompanion() {
+      const today = todayStr(0);
+      const entry = state.dayCompanions[today];
+      if (entry && ALL_KINDS.includes(entry.kind) && entry.species) {
+        return entry;
+      }
+      const kind = state.settings.companionKind || "puno";
+      return { kind, species: getDefaultSpeciesForKind(kind) };
+    }
+
+    function setTodayCompanion(kind, species) {
+      const today = todayStr(0);
+      state.settings.companionKind = kind;
+      if (kind === "ibon") state.settings.ibonSpecies = species;
+      else if (kind === "bukid") state.settings.bukidSpecies = species;
+      else if (kind === "dagat") state.settings.dagatSpecies = species;
+      else if (kind === "kulisap") state.settings.kulisapSpecies = species;
+      else state.settings.punoSpecies = species;
+      state.dayCompanions[today] = { kind, species };
+    }
+
+    function fmtDuration(mins) {
+      const m = Math.round(mins || 0);
+      if (m < 60) return `${m}m`;
+      const h = Math.floor(m / 60);
+      const rem = m % 60;
+      return rem ? `${h}h ${rem}m` : `${h}h`;
+    }
+
+    function fmtClock(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      return [hrs, mins, secs].map(n => String(n).padStart(2, "0")).join(":");
+    }
+
+    function getElapsedMs() {
+      if (state.timer.status === "running" && state.timer.lastTickAt) {
+        return state.timer.accumulatedMs + Math.max(0, Date.now() - state.timer.lastTickAt);
+      }
+      return state.timer.accumulatedMs || 0;
+    }
+
+    function getLiveTodayMinutes() {
+      if (state.timer.status === "idle") return 0;
+      const timerDay = state.timer.startedDate || todayStr(0);
+      if (timerDay !== todayStr(0)) return 0;
+      return getElapsedMs() / 60000;
+    }
+
+    function getEffectiveTodayMinutes() {
+      const today = todayStr(0);
+      const loggedToday = state.sessions
+        .filter(s => s.date === today)
+        .reduce((sum, s) => sum + (Number(s.durationMins) || 0), 0);
+      return loggedToday + getLiveTodayMinutes();
+    }
+
+    // --- 4-Phase Progression Every 33.33% ---
+    const PHASE_STEP = 100 / 3;
+
+    function getPhaseIndex(ratio) {
+      if (ratio >= 1.0) return 4;
+      const pct = ratio * 100;
+      if (pct >= PHASE_STEP * 2) return 3;
+      if (pct >= PHASE_STEP) return 2;
+      return 1;
+    }
+
+    // --- 1. MGA PUNO ARTWORK ---
+    function buildPunoArtwork(species, phase) {
+      const ground = `
+        <ellipse cx="65" cy="112" rx="46" ry="5.5" fill="rgba(16,185,129,0.22)" />
+        <path d="M52 112 Q65 108 78 112 Z" fill="#064e3b" opacity="0.55" />
+      `;
+
+      if (phase === 1) {
+        if (species === "niyog") {
+          return ground + `
+            <g class="anim-float">
+              <ellipse cx="65" cy="99" rx="10" ry="11.5" fill="#78350f" stroke="#451a03" stroke-width="1.5" />
+              <circle cx="62" cy="95" r="1.5" fill="#fef3c7" opacity="0.7" />
+              <circle cx="68" cy="95" r="1.5" fill="#fef3c7" opacity="0.7" />
+              <circle cx="65" cy="99" r="1.5" fill="#fef3c7" opacity="0.7" />
+            </g>
+          `;
+        }
+        if (species === "balete") {
+          return ground + `
+            <g class="anim-float">
+              <circle cx="60" cy="102" r="4.5" fill="#d97706" />
+              <circle cx="70" cy="102" r="4.5" fill="#b45309" />
+              <circle cx="65" cy="96" r="5" fill="#f59e0b" />
+            </g>
+          `;
+        }
+        const seedFill = species === "narra" ? "#d97706" : species === "mulawin" ? "#92400e" : "#a16207";
+        return ground + `
+          <g class="anim-float">
+            <ellipse cx="65" cy="100" rx="10" ry="7.5" fill="${seedFill}" stroke="#451a03" stroke-width="1.4" />
+            ${species === "narra" ? `<ellipse cx="65" cy="100" rx="14" ry="4.5" fill="none" stroke="#fbbf24" stroke-width="1.2" opacity="0.7" />` : ""}
+          </g>
+        `;
+      }
+
+      if (phase === 2) {
+        if (species === "niyog") {
+          return ground + `
+            <g class="anim-sway">
+              <ellipse cx="65" cy="105" rx="7" ry="6" fill="#78350f" />
+              <path d="M65 101 Q64 84 65 74" stroke="#16a34a" stroke-width="3.2" fill="none" stroke-linecap="round" />
+              <path d="M65 76 Q51 70 46 80" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round" />
+              <path d="M65 76 Q79 70 84 80" stroke="#22c55e" stroke-width="2.5" fill="none" stroke-linecap="round" />
+            </g>
+          `;
+        }
+        return ground + `
+          <g class="anim-sway">
+            <path d="M65 110 Q64 92 65 78" stroke="#10b981" stroke-width="3.4" fill="none" stroke-linecap="round" />
+            <ellipse cx="58.5" cy="78" rx="6.5" ry="3.4" transform="rotate(-24 58.5 78)" fill="#34d399" />
+            <ellipse cx="71.5" cy="78" rx="6.5" ry="3.4" transform="rotate(24 71.5 78)" fill="#10b981" />
+          </g>
+        `;
+      }
+
+      if (phase === 3) {
+        if (species === "niyog") {
+          return ground + `
+            <g class="anim-sway">
+              <path d="M63 111 Q66 86 65 62" stroke="#92400e" stroke-width="5" fill="none" stroke-linecap="round" />
+              <path d="M65 62 Q46 50 38 64" stroke="#16a34a" stroke-width="3.2" fill="none" stroke-linecap="round" />
+              <path d="M65 62 Q84 50 92 64" stroke="#16a34a" stroke-width="3.2" fill="none" stroke-linecap="round" />
+              <path d="M65 62 Q65 44 65 39" stroke="#22c55e" stroke-width="3" fill="none" stroke-linecap="round" />
+            </g>
+          `;
+        }
+        if (species === "balete") {
+          return ground + `
+            <g class="anim-sway">
+              <path d="M61 111 L61 68 M69 111 L69 68" stroke="#78350f" stroke-width="3.2" stroke-linecap="round" />
+              <circle cx="53" cy="64" r="12" fill="#059669" />
+              <circle cx="77" cy="64" r="12" fill="#059669" />
+              <circle cx="65" cy="56" r="15" fill="#10b981" />
+            </g>
+          `;
+        }
+        const canopy = species === "akasya" ? "#34d399" : "#10b981";
+        return ground + `
+          <g class="anim-sway">
+            <rect x="62.5" y="74" width="5" height="37" rx="2" fill="#78350f" />
+            <ellipse cx="65" cy="62" rx="20" ry="13" fill="${canopy}" />
+            <circle cx="54" cy="65" r="10" fill="#059669" />
+            <circle cx="76" cy="65" r="10" fill="#059669" />
+          </g>
+        `;
+      }
+
+      if (species === "niyog") {
+        return ground + `
+          <g class="anim-sway">
+            <path d="M58 112 Q68 78 65 38" stroke="#78350f" stroke-width="7.5" fill="none" stroke-linecap="round" />
+            <path d="M61 95 L69 94 M62 80 L69 79 M63 65 L69 64 M64 51 L68 50" stroke="#451a03" stroke-width="1.6" />
+            <path d="M65 38 Q36 22 24 46" stroke="#15803d" stroke-width="4.2" fill="none" stroke-linecap="round" />
+            <path d="M65 38 Q94 22 106 46" stroke="#16a34a" stroke-width="4.2" fill="none" stroke-linecap="round" />
+            <path d="M65 38 Q42 12 31 24" stroke="#22c55e" stroke-width="3.6" fill="none" stroke-linecap="round" />
+            <path d="M65 38 Q88 12 99 24" stroke="#22c55e" stroke-width="3.6" fill="none" stroke-linecap="round" />
+            <path d="M65 38 Q65 10 65 7" stroke="#4ade80" stroke-width="3.6" fill="none" stroke-linecap="round" />
+            <circle cx="61" cy="43" r="4" fill="#78350f" />
+            <circle cx="66" cy="44" r="4" fill="#92400e" />
+            <circle cx="70" cy="42" r="3.8" fill="#78350f" />
+          </g>
+        `;
+      }
+      if (species === "balete") {
+        return ground + `
+          <g class="anim-sway">
+            <path d="M46 112 Q52 84 54 54 M55 112 L57 54 M65 112 L65 50 M75 112 L73 54 M84 112 Q78 84 76 54" stroke="#78350f" stroke-width="3.4" fill="none" stroke-linecap="round" />
+            <circle cx="34" cy="48" r="16" fill="#047857" />
+            <circle cx="96" cy="48" r="16" fill="#047857" />
+            <circle cx="48" cy="32" r="19" fill="#059669" />
+            <circle cx="82" cy="32" r="19" fill="#059669" />
+            <circle cx="65" cy="24" r="24" fill="#10b981" />
+          </g>
+        `;
+      }
+      if (species === "akasya") {
+        return ground + `
+          <g class="anim-sway">
+            <path d="M58 112 Q63 86 65 56" stroke="#78350f" stroke-width="7" fill="none" stroke-linecap="round" />
+            <path d="M64 74 L38 56 M66 72 L92 54" stroke="#78350f" stroke-width="4" stroke-linecap="round" />
+            <ellipse cx="65" cy="42" rx="42" ry="18" fill="#059669" />
+            <ellipse cx="44" cy="45" rx="22" ry="13" fill="#10b981" />
+            <ellipse cx="86" cy="45" rx="22" ry="13" fill="#10b981" />
+            <ellipse cx="65" cy="36" rx="28" ry="14" fill="#34d399" opacity="0.7" />
+          </g>
+        `;
+      }
+      const crownMain = species === "mulawin" ? "#047857" : "#10b981";
+      const trunkCol = species === "mulawin" ? "#5c2d0c" : "#92400e";
+      return ground + `
+        <g class="anim-sway">
+          <path d="M50 112 Q57 104 60 88 L60 44 L70 44 L70 88 Q73 104 80 112 Z" fill="${trunkCol}" />
+          <circle cx="30" cy="52" r="17" fill="#047857" />
+          <circle cx="100" cy="52" r="17" fill="#047857" />
+          <circle cx="40" cy="34" r="19" fill="${crownMain}" />
+          <circle cx="90" cy="34" r="19" fill="${crownMain}" />
+          <circle cx="65" cy="25" r="25" fill="${crownMain}" />
+          ${species === "narra" ? `<circle cx="52" cy="24" r="3" fill="#facc15" /><circle cx="78" cy="28" r="3" fill="#facc15" /><circle cx="65" cy="16" r="3" fill="#fde047" />` : ""}
+        </g>
+      `;
+    }
+
+    // --- 2. MGA IBON ARTWORK ---
+    function buildIbonArtwork(species, phase) {
+      const perch = `
+        <ellipse cx="65" cy="112" rx="44" ry="5" fill="rgba(56,189,248,0.16)" />
+        <path d="M20 105 Q65 102 110 105" stroke="#78350f" stroke-width="4" fill="none" stroke-linecap="round" />
+      `;
+
+      if (phase === 1) {
+        const eggCol = species === "haribon" ? "#fef9c3" : species === "tandikan" ? "#fde68a" : "#f8fafc";
+        const spotCol = species === "haribon" ? "#b45309" : species === "kalaw" ? "#d97706" : "#94a3b8";
+        return `
+          <ellipse cx="65" cy="111" rx="34" ry="4.5" fill="rgba(245,158,11,0.18)" />
+          <g class="anim-float">
+            <ellipse cx="65" cy="92" rx="14.5" ry="18.5" fill="${eggCol}" stroke="${spotCol}" stroke-width="1.6" />
+            <circle cx="60" cy="87" r="2.2" fill="${spotCol}" opacity="0.45" />
+            <circle cx="71" cy="94" r="2.5" fill="${spotCol}" opacity="0.35" />
+          </g>
+        `;
+      }
+
+      if (phase === 2) {
+        return `
+          <ellipse cx="65" cy="111" rx="34" ry="4.5" fill="rgba(245,158,11,0.18)" />
+          <g class="anim-float">
+            <path d="M51 102 L56 97 L61 103 L65 97 L70 103 L75 97 L79 102 C79 108, 51 108, 51 102 Z" fill="#fef3c7" stroke="#d97706" stroke-width="1.5" />
+            <circle cx="65" cy="87" r="10.5" fill="#fde68a" />
+            <circle cx="62" cy="85" r="1.7" fill="#0f172a" />
+            <polygon points="65,87 74,89 65,92" fill="#f59e0b" />
+            <path d="M61 77 L58 72 M65 76 L65 71 M69 77 L72 72" stroke="#f59e0b" stroke-width="1.6" stroke-linecap="round" />
+          </g>
+        `;
+      }
+
+      if (phase === 3) {
+        return perch + `
+          <g class="anim-wing">
+            <ellipse cx="64" cy="85" rx="16" ry="14" fill="#78350f" />
+            <ellipse cx="69" cy="87" rx="10" ry="10" fill="#f8fafc" />
+            <circle cx="74" cy="70" r="11" fill="#d97706" />
+            <circle cx="78" cy="68" r="1.9" fill="#0f172a" />
+            <polygon points="84,69 94,72 84,75" fill="#fbbf24" />
+            <line x1="62" y1="99" x2="62" y2="104" stroke="#f59e0b" stroke-width="2.5" />
+            <line x1="70" y1="99" x2="70" y2="104" stroke="#f59e0b" stroke-width="2.5" />
+          </g>
+        `;
+      }
+
+      if (species === "haribon") {
+        return perch + `
+          <g class="anim-wing">
+            <polygon points="48,86 18,105 38,108 56,93" fill="#451a03" />
+            <ellipse cx="64" cy="74" rx="19" ry="19" fill="#78350f" />
+            <ellipse cx="70" cy="77" rx="11.5" ry="13.5" fill="#f8fafc" />
+            <circle cx="74" cy="51" r="12.5" fill="#f8fafc" stroke="#78350f" stroke-width="1.4" />
+            <path d="M62 47 Q43 33 36 40 Q47 49 62 52 M64 45 Q48 28 42 35 Q52 45 64 50 M66 44 Q55 25 50 31 Q58 43 66 49" fill="#d97706" />
+            <circle cx="78" cy="50" r="2.2" fill="#38bdf8" />
+            <path d="M86 49 L101 53 L95 61 L86 57 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="1.2" />
+            <line x1="62" y1="93" x2="62" y2="104" stroke="#fbbf24" stroke-width="3" />
+            <line x1="70" y1="93" x2="70" y2="104" stroke="#fbbf24" stroke-width="3" />
+          </g>
+        `;
+      }
+      if (species === "kalaw") {
+        return perch + `
+          <g class="anim-wing">
+            <polygon points="48,86 22,104 38,106 56,92" fill="#92400e" />
+            <ellipse cx="63" cy="76" rx="18" ry="16" fill="#451a03" />
+            <circle cx="73" cy="56" r="11.5" fill="#b45309" />
+            <path d="M83 51 Q95 45 103 52 L99 59 L83 58 Z" fill="#ef4444" stroke="#991b1b" stroke-width="1.2" />
+            <circle cx="77" cy="54" r="2" fill="#facc15" />
+            <line x1="61" y1="92" x2="61" y2="104" stroke="#f59e0b" stroke-width="2.6" />
+            <line x1="69" y1="92" x2="69" y2="104" stroke="#f59e0b" stroke-width="2.6" />
+          </g>
+        `;
+      }
+      if (species === "tandikan") {
+        return perch + `
+          <g class="anim-wing">
+            <polygon points="48,88 22,102 36,106 55,93" fill="#334155" />
+            <circle cx="34" cy="98" r="2.4" fill="#38bdf8" />
+            <circle cx="44" cy="96" r="2.2" fill="#10b981" />
+            <ellipse cx="64" cy="78" rx="17" ry="15" fill="#475569" />
+            <circle cx="74" cy="58" r="10.5" fill="#64748b" />
+            <line x1="72" y1="48" x2="70" y2="40" stroke="#e2e8f0" stroke-width="1.6" />
+            <circle cx="70" cy="40" r="2" fill="#38bdf8" />
+            <polygon points="84,58 93,60 84,62" fill="#fbbf24" />
+            <line x1="62" y1="93" x2="62" y2="104" stroke="#f59e0b" stroke-width="2.5" />
+            <line x1="70" y1="93" x2="70" y2="104" stroke="#f59e0b" stroke-width="2.5" />
+          </g>
+        `;
+      }
+      if (species === "salaksak") {
+        return perch + `
+          <g class="anim-wing">
+            <ellipse cx="64" cy="79" rx="15" ry="14" fill="#f59e0b" />
+            <circle cx="72" cy="60" r="11" fill="#a78bfa" />
+            <polygon points="82,58 97,61 82,64" fill="#fb7185" />
+            <circle cx="76" cy="58" r="1.9" fill="#0f172a" />
+            <line x1="62" y1="93" x2="62" y2="104" stroke="#fb7185" stroke-width="2.3" />
+            <line x1="70" y1="93" x2="70" y2="104" stroke="#fb7185" stroke-width="2.3" />
+          </g>
+        `;
+      }
+      return perch + `
+        <g class="anim-wing">
+          <polygon points="48,88 28,101 38,104 55,92" fill="#64748b" />
+          <ellipse cx="64" cy="79" rx="17" ry="15" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2" />
+          <path d="M72 74 C76 70, 81 74, 76 81 C71 74, 72 74, 72 74 Z" fill="#ef4444" />
+          <circle cx="74" cy="59" r="10.5" fill="#94a3b8" />
+          <circle cx="78" cy="57" r="1.8" fill="#0f172a" />
+          <polygon points="84,58 92,60 84,62" fill="#475569" />
+          <line x1="62" y1="94" x2="62" y2="104" stroke="#f43f5e" stroke-width="2.4" />
+          <line x1="70" y1="94" x2="70" y2="104" stroke="#f43f5e" stroke-width="2.4" />
+        </g>
+      `;
+    }
+
+    // --- 3. MGA HAYOP SA BUKID ARTWORK ---
+    function buildBukidArtwork(species, phase) {
+      const grass = `
+        <ellipse cx="65" cy="112" rx="46" ry="5.5" fill="rgba(245,158,11,0.18)" />
+        <path d="M24 112 Q30 105 35 112 M95 112 Q100 105 106 112" stroke="#10b981" stroke-width="1.6" fill="none" stroke-linecap="round" />
+      `;
+
+      if (phase === 1) {
+        if (species === "itik" || species === "manok") {
+          const eggFill = species === "itik" ? "#e0f2fe" : "#fef3c7";
+          const eggStroke = species === "itik" ? "#0284c7" : "#d97706";
+          return grass + `
+            <g class="anim-float">
+              <ellipse cx="65" cy="94" rx="14" ry="18" fill="${eggFill}" stroke="${eggStroke}" stroke-width="1.6" />
+              <circle cx="62" cy="91" r="3.5" fill="#fbbf24" opacity="0.55" />
+            </g>
+          `;
+        }
+        const embCol = species === "kalabaw" ? "#64748b" : species === "baboy" ? "#fda4af" : "#cbd5e1";
+        return grass + `
+          <g class="anim-float">
+            <ellipse cx="65" cy="72" rx="25" ry="17" fill="rgba(245,158,11,0.14)" stroke="${embCol}" stroke-width="1.5" stroke-dasharray="3,2" />
+            <path d="M54 74 Q65 63 76 72 Q69 81 58 78 Z" fill="${embCol}" />
+            <circle cx="72" cy="70" r="1.8" fill="#0f172a" />
+          </g>
+        `;
+      }
+
+      const scale = phase === 2 ? 0.68 : phase === 3 ? 0.85 : 1.0;
+
+      if (species === "manok" || species === "itik") {
+        const isDuck = species === "itik";
+        const bodyCol = phase === 2 ? "#fde047" : (isDuck ? "#f8fafc" : "#b45309");
+        const beakCol = isDuck ? "#fb923c" : "#f59e0b";
+        const comb = (!isDuck && phase >= 3) ? `<path d="M74 44 L77 38 L80 44 L83 39 L85 45 Z" fill="#ef4444" />` : "";
+        return grass + `
+          <g class="anim-float">
+            <g transform="translate(65, 108) scale(${scale}) translate(-65, -108)">
+              <polygon points="45,78 31,68 38,85" fill="${bodyCol}" />
+              <ellipse cx="62" cy="80" rx="18" ry="14" fill="${bodyCol}" stroke="#78350f" stroke-width="1.2" />
+              <circle cx="76" cy="56" r="10.5" fill="${bodyCol}" stroke="#78350f" stroke-width="1.2" />
+              ${comb}
+              <circle cx="79" cy="54" r="1.8" fill="#0f172a" />
+              ${isDuck ? `<ellipse cx="87" cy="57" rx="5.5" ry="2.8" fill="${beakCol}" />` : `<polygon points="86,55 94,58 86,60" fill="${beakCol}" />`}
+              <line x1="58" y1="94" x2="58" y2="107" stroke="${beakCol}" stroke-width="2.4" />
+              <line x1="68" y1="94" x2="68" y2="107" stroke="${beakCol}" stroke-width="2.4" />
+            </g>
+          </g>
+        `;
+      }
+
+      if (species === "baboy") {
+        const pigCol = phase === 2 ? "#fbcfe8" : phase === 3 ? "#fda4af" : "#f472b6";
+        return grass + `
+          <g class="anim-float">
+            <g transform="translate(65, 108) scale(${scale}) translate(-65, -108)">
+              <path d="M36 76 Q26 70 30 64 Q34 62 33 68" stroke="${pigCol}" stroke-width="2.3" fill="none" />
+              <ellipse cx="60" cy="80" rx="24" ry="16" fill="${pigCol}" stroke="#9d174d" stroke-width="1.2" />
+              <circle cx="82" cy="70" r="12" fill="${pigCol}" stroke="#9d174d" stroke-width="1.2" />
+              <polygon points="75,60 72,50 81,58" fill="#fb7185" />
+              <ellipse cx="93" cy="72" rx="4.5" ry="3.8" fill="#fbcfe8" stroke="#9d174d" stroke-width="1.2" />
+              <circle cx="84" cy="67" r="1.8" fill="#0f172a" />
+              <rect x="44" y="94" width="5.5" height="13" rx="2" fill="${pigCol}" />
+              <rect x="68" y="94" width="5.5" height="13" rx="2" fill="${pigCol}" />
+            </g>
+          </g>
+        `;
+      }
+
+      if (species === "kambing") {
+        const goatCol = phase === 2 ? "#f8fafc" : "#e2e8f0";
+        const horns = phase === 3
+          ? `<path d="M81 56 Q84 46 88 45" stroke="#78350f" stroke-width="2.4" fill="none" />`
+          : phase === 4
+            ? `<path d="M80 56 Q83 41 91 39 M83 56 Q87 43 94 42" stroke="#78350f" stroke-width="2.8" fill="none" />`
+            : "";
+        return grass + `
+          <g class="anim-float">
+            <g transform="translate(65, 108) scale(${scale}) translate(-65, -108)">
+              <rect x="38" y="66" width="42" height="24" rx="10" fill="${goatCol}" stroke="#64748b" stroke-width="1.2" />
+              <path d="M75 72 L83 58 L91 63 L83 76 Z" fill="${goatCol}" stroke="#64748b" stroke-width="1.2" />
+              ${horns}
+              <circle cx="86" cy="62" r="1.7" fill="#0f172a" />
+              <line x1="43" y1="88" x2="42" y2="107" stroke="#64748b" stroke-width="3.2" />
+              <line x1="74" y1="88" x2="75" y2="107" stroke="#64748b" stroke-width="3.2" />
+            </g>
+          </g>
+        `;
+      }
+
+      const hide = phase === 2 ? "#64748b" : phase === 3 ? "#475569" : "#1e293b";
+      const horns = phase === 3
+        ? `<path d="M81 55 Q86 45 94 46" stroke="#cbd5e1" stroke-width="2.5" fill="none" />`
+        : phase === 4
+          ? `<path d="M79 54 Q85 36 102 38 Q98 48 84 56" stroke="#e2e8f0" stroke-width="3.5" fill="none" />`
+          : "";
+      return grass + `
+        <g class="anim-float">
+          <g transform="translate(65, 108) scale(${scale}) translate(-65, -108)">
+            <path d="M34 72 Q26 78 29 88" stroke="${hide}" stroke-width="2.4" fill="none" />
+            <rect x="35" y="62" width="48" height="28" rx="11" fill="${hide}" stroke="#0f172a" stroke-width="1.3" />
+            <path d="M74 72 L84 54 L94 60 L85 76 Z" fill="${hide}" stroke="#0f172a" stroke-width="1.3" />
+            ${horns}
+            <circle cx="88" cy="59" r="1.8" fill="#f8fafc" />
+            <rect x="40" y="88" width="6.5" height="19" rx="2" fill="${hide}" />
+            <rect x="72" y="88" width="6.5" height="19" rx="2" fill="${hide}" />
+          </g>
+        </g>
+      `;
+    }
+
+    // --- 4. MGA HAYOP DAGAT ARTWORK ---
+    function buildDagatArtwork(species, phase) {
+      const water = `
+        <path d="M10 104 Q28 100 46 104 T82 104 T120 104" stroke="rgba(103,232,249,0.28)" stroke-width="1.8" fill="none" />
+        <circle cx="24" cy="26" r="2" fill="rgba(103,232,249,0.25)" />
+        <circle cx="104" cy="22" r="2.5" fill="rgba(56,189,248,0.22)" />
+      `;
+
+      if (phase === 1) {
+        if (species === "butanding" || species === "dugong") {
+          const embCol = species === "butanding" ? "#38bdf8" : "#94a3b8";
+          return water + `
+            <g class="anim-swim">
+              <ellipse cx="65" cy="70" rx="25" ry="17" fill="rgba(6,182,212,0.18)" stroke="${embCol}" stroke-width="1.5" stroke-dasharray="3,2" />
+              <path d="M53 72 Q65 62 77 70 Q70 79 58 76 Z" fill="${embCol}" />
+              <circle cx="73" cy="69" r="1.9" fill="#0f172a" />
+            </g>
+          `;
+        }
+        const eggCol = species === "pawikan" ? "#f8fafc" : species === "bangus" ? "#fde68a" : "#e0f2fe";
+        const eggStroke = species === "pawikan" ? "#94a3b8" : "#06b6d4";
+        return water + `
+          <g class="anim-swim">
+            <circle cx="54" cy="70" r="7.5" fill="${eggCol}" stroke="${eggStroke}" stroke-width="1.4" />
+            <circle cx="75" cy="65" r="8.5" fill="${eggCol}" stroke="${eggStroke}" stroke-width="1.4" />
+            <circle cx="65" cy="82" r="8" fill="${eggCol}" stroke="${eggStroke}" stroke-width="1.4" />
+          </g>
+        `;
+      }
+
+      const sc = phase === 2 ? 0.65 : phase === 3 ? 0.84 : 1.0;
+
+      if (species === "pugita") {
+        return water + `
+          <g class="anim-swim">
+            <g transform="translate(65, 70) scale(${sc}) translate(-65, -70)">
+              <path d="M46 74 Q40 90 48 96 M54 76 Q52 94 58 98 M65 76 Q65 95 66 99 M76 76 Q78 94 74 98 M84 74 Q90 90 82 96" stroke="#eab308" stroke-width="4" fill="none" stroke-linecap="round" />
+              <ellipse cx="65" cy="60" rx="20" ry="17" fill="#facc15" stroke="#a16207" stroke-width="1.3" />
+              <circle cx="57" cy="56" r="3.2" fill="none" stroke="#2563eb" stroke-width="1.6" />
+              <circle cx="73" cy="56" r="3.2" fill="none" stroke="#2563eb" stroke-width="1.6" />
+              <circle cx="65" cy="66" r="3.2" fill="none" stroke="#2563eb" stroke-width="1.6" />
+              <circle cx="59" cy="71" r="2" fill="#0f172a" />
+              <circle cx="71" cy="71" r="2" fill="#0f172a" />
+            </g>
+          </g>
+        `;
+      }
+
+      if (species === "pawikan") {
+        return water + `
+          <g class="anim-swim">
+            <g transform="translate(65, 70) scale(${sc}) translate(-65, -70)">
+              <ellipse cx="62" cy="70" rx="22" ry="15" fill="#059669" stroke="#064e3b" stroke-width="1.4" />
+              <path d="M52 62 L72 62 M48 70 L76 70 M52 78 L72 78" stroke="#34d399" stroke-width="1.2" opacity="0.7" />
+              <circle cx="88" cy="68" r="7.5" fill="#10b981" />
+              <circle cx="91" cy="66" r="1.8" fill="#0f172a" />
+              <path d="M64 56 L56 43 L70 55 Z" fill="#10b981" />
+              <path d="M64 84 L56 97 L70 85 Z" fill="#10b981" />
+            </g>
+          </g>
+        `;
+      }
+
+      if (species === "dugong") {
+        return water + `
+          <g class="anim-swim">
+            <g transform="translate(65, 70) scale(${sc}) translate(-65, -70)">
+              <path d="M30 70 Q65 54 98 68 Q94 82 64 81 Q40 80 30 70 Z" fill="#64748b" />
+              <polygon points="30,70 16,58 21,70 16,82" fill="#475569" />
+              <path d="M68 79 L58 91 L74 83 Z" fill="#475569" />
+              <circle cx="87" cy="67" r="2.1" fill="#0f172a" />
+            </g>
+          </g>
+        `;
+      }
+
+      if (species === "bangus") {
+        return water + `
+          <g class="anim-swim">
+            <g transform="translate(65, 70) scale(${sc}) translate(-65, -70)">
+              <ellipse cx="66" cy="70" rx="26" ry="12" fill="#cbd5e1" stroke="#64748b" stroke-width="1.2" />
+              <path d="M44 65 Q66 59 90 65" fill="#38bdf8" opacity="0.45" />
+              <polygon points="40,70 23,56 29,70 23,84" fill="#94a3b8" />
+              <circle cx="84" cy="68" r="2.3" fill="#0f172a" />
+            </g>
+          </g>
+        `;
+      }
+
+      return water + `
+        <g class="anim-swim">
+          <g transform="translate(65, 70) scale(${sc}) translate(-65, -70)">
+            <path d="M26 71 Q65 48 106 67 Q102 83 64 82 Q36 81 26 71 Z" fill="#1e293b" stroke="#0f172a" stroke-width="1.3" />
+            <path d="M46 77 Q72 83 102 74" stroke="#f8fafc" stroke-width="2.4" fill="none" />
+            <circle cx="55" cy="64" r="1.5" fill="#f8fafc" />
+            <circle cx="64" cy="62" r="1.5" fill="#f8fafc" />
+            <circle cx="73" cy="64" r="1.5" fill="#f8fafc" />
+            <circle cx="59" cy="70" r="1.5" fill="#f8fafc" />
+            <circle cx="68" cy="70" r="1.5" fill="#f8fafc" />
+            <polygon points="26,71 10,55 16,71 10,87" fill="#0f172a" />
+            <polygon points="74,57 80,45 85,58" fill="#0f172a" />
+            <circle cx="96" cy="66" r="2.2" fill="#f8fafc" />
+          </g>
+        </g>
+      `;
+    }
+
+    // --- 5. MGA INSEKTO ARTWORK ---
+    function buildKulisapArtwork(species, phase) {
+      const leaf = `
+        <ellipse cx="65" cy="112" rx="44" ry="5" fill="rgba(167,139,250,0.18)" />
+        <path d="M22 104 Q65 96 108 104" stroke="#10b981" stroke-width="3.5" fill="none" stroke-linecap="round" />
+      `;
+
+      if (phase === 1) {
+        const eggCol = species === "alitaptap" ? "#fef08a" : "#e9d5ff";
+        return leaf + `
+          <g class="anim-float">
+            <circle cx="56" cy="96" r="4.5" fill="${eggCol}" stroke="#a78bfa" stroke-width="1.2" />
+            <circle cx="66" cy="94" r="5" fill="${eggCol}" stroke="#a78bfa" stroke-width="1.2" />
+            <circle cx="75" cy="96" r="4.5" fill="${eggCol}" stroke="#a78bfa" stroke-width="1.2" />
+          </g>
+        `;
+      }
+
+      if (phase === 2) {
+        if (species === "sungay_sungayan") {
+          return leaf + `
+            <g class="anim-sway">
+              <path d="M34 94 Q65 82 96 92" stroke="#16a34a" stroke-width="3.5" fill="none" stroke-linecap="round" />
+              <path d="M96 92 L104 86 M96 92 L105 94" stroke="#16a34a" stroke-width="1.6" stroke-linecap="round" />
+            </g>
+          `;
+        }
+        const larvaCol = species === "uwang" ? "#fef3c7" : "#a3e635";
+        return leaf + `
+          <g class="anim-sway">
+            <path d="M38 95 Q48 84 58 95 T78 95 T92 92" stroke="${larvaCol}" stroke-width="7.5" fill="none" stroke-linecap="round" />
+            <circle cx="93" cy="91" r="4.5" fill="${larvaCol}" stroke="#4d7c0f" stroke-width="1.2" />
+            <circle cx="94" cy="90" r="1.4" fill="#0f172a" />
+          </g>
+        `;
+      }
+
+      if (phase === 3) {
+        if (species === "mariposa") {
+          return leaf + `
+            <g class="anim-sway">
+              <path d="M65 56 L65 68" stroke="#92400e" stroke-width="2" />
+              <ellipse cx="65" cy="82" rx="12" ry="17" fill="#d97706" stroke="#78350f" stroke-width="1.5" />
+              <path d="M55 76 L75 76 M54 83 L76 83 M56 90 L74 90" stroke="#92400e" stroke-width="1.2" />
+            </g>
+          `;
+        }
+        return leaf + `
+          <g class="anim-float">
+            <ellipse cx="65" cy="85" rx="13" ry="16" fill="#c4b5fd" stroke="#6d28d9" stroke-width="1.5" />
+            <path d="M56 80 L74 80 M55 87 L75 87" stroke="#7c3aed" stroke-width="1.3" />
+          </g>
+        `;
+      }
+
+      if (species === "mariposa") {
+        return `
+          <ellipse cx="65" cy="112" rx="40" ry="5" fill="rgba(167,139,250,0.18)" />
+          <g class="anim-wing">
+            <path d="M63 62 Q24 28 16 58 Q18 76 58 72 Z" fill="#c2410c" stroke="#431407" stroke-width="1.4" />
+            <path d="M67 62 Q106 28 114 58 Q112 76 72 72 Z" fill="#c2410c" stroke="#431407" stroke-width="1.4" />
+            <path d="M61 72 Q26 74 32 98 Q48 102 62 78 Z" fill="#ea580c" stroke="#431407" stroke-width="1.3" />
+            <path d="M69 72 Q104 74 98 98 Q82 102 68 78 Z" fill="#ea580c" stroke="#431407" stroke-width="1.3" />
+            <polygon points="40,56 47,54 44,61" fill="#e0f2fe" />
+            <polygon points="90,56 83,54 86,61" fill="#e0f2fe" />
+            <rect x="62.5" y="54" width="5" height="32" rx="2.5" fill="#451a03" />
+          </g>
+        `;
+      }
+      if (species === "uwang") {
+        return leaf + `
+          <g class="anim-float">
+            <ellipse cx="62" cy="78" rx="22" ry="15" fill="#1e293b" stroke="#0f172a" stroke-width="1.4" />
+            <path d="M80 72 Q94 56 102 52 Q96 62 84 76 Z" fill="#0f172a" />
+            <path d="M50 92 L45 101 M62 93 L62 102 M74 92 L79 101" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round" />
+          </g>
+        `;
+      }
+      if (species === "pukyutan") {
+        return leaf + `
+          <g class="anim-wing">
+            <ellipse cx="58" cy="60" rx="14" ry="7" transform="rotate(-25 58 60)" fill="rgba(224,242,254,0.55)" stroke="#94a3b8" stroke-width="1" />
+            <ellipse cx="72" cy="60" rx="14" ry="7" transform="rotate(25 72 60)" fill="rgba(224,242,254,0.55)" stroke="#94a3b8" stroke-width="1" />
+            <ellipse cx="65" cy="76" rx="13" ry="15" fill="#f59e0b" stroke="#451a03" stroke-width="1.3" />
+            <path d="M54 72 L76 72 M53 78 L77 78 M56 84 L74 84" stroke="#1e293b" stroke-width="2.4" />
+            <circle cx="65" cy="62" r="6" fill="#1e293b" />
+          </g>
+        `;
+      }
+      if (species === "alitaptap") {
+        return leaf + `
+          <g class="anim-float">
+            <circle cx="65" cy="88" r="14" fill="#bef264" opacity="0.24" class="anim-glow" />
+            <ellipse cx="65" cy="74" rx="11" ry="16" fill="#334155" stroke="#0f172a" stroke-width="1.2" />
+            <ellipse cx="65" cy="86" rx="8.5" ry="5.5" fill="#a3e635" class="anim-glow" />
+            <circle cx="65" cy="57" r="5.5" fill="#ef4444" />
+          </g>
+        `;
+      }
+      return leaf + `
+        <g class="anim-sway">
+          <path d="M30 88 L98 66" stroke="#15803d" stroke-width="4" stroke-linecap="round" />
+          <path d="M46 83 L38 98 M58 79 L56 98 M76 73 L84 96 M82 71 L94 90" stroke="#166534" stroke-width="2" stroke-linecap="round" />
+          <path d="M98 66 L108 58 M98 66 L110 66" stroke="#22c55e" stroke-width="1.5" stroke-linecap="round" />
+        </g>
+      `;
+    }
+
+    function renderCompanion(effectiveTodayMins, goalMins, companion) {
+      const safeGoal = Math.max(1, Number(goalMins) || 60);
+      const ratio = Math.max(0, effectiveTodayMins / safeGoal);
+      const phase = getPhaseIndex(ratio);
+
+      const svg = document.getElementById("companion-svg");
+      const label = document.getElementById("companion-stage-label");
+      const box = document.getElementById("companion-stage-box");
+
+      box.classList.remove("bird-mode", "farm-mode", "aqua-mode", "insect-mode");
+
+      if (companion.kind === "ibon") {
+        const sp = getSpeciesMeta("ibon", companion.species);
+        box.classList.add("bird-mode");
+        label.textContent = `${phase}. ${IBON_PHASES[phase - 1]}`;
+        document.getElementById("daily-goal-title").textContent = `Daily ${sp.name} Goal`;
+        svg.innerHTML = buildIbonArtwork(sp.id, phase);
+      } else if (companion.kind === "bukid") {
+        const sp = getSpeciesMeta("bukid", companion.species);
+        box.classList.add("farm-mode");
+        label.textContent = `${phase}. ${sp.phases[phase - 1]}`;
+        document.getElementById("daily-goal-title").textContent = `Daily ${sp.name} Goal`;
+        svg.innerHTML = buildBukidArtwork(sp.id, phase);
+      } else if (companion.kind === "dagat") {
+        const sp = getSpeciesMeta("dagat", companion.species);
+        box.classList.add("aqua-mode");
+        label.textContent = `${phase}. ${sp.phases[phase - 1]}`;
+        document.getElementById("daily-goal-title").textContent = `Daily ${sp.name} Goal`;
+        svg.innerHTML = buildDagatArtwork(sp.id, phase);
+      } else if (companion.kind === "kulisap") {
+        const sp = getSpeciesMeta("kulisap", companion.species);
+        box.classList.add("insect-mode");
+        label.textContent = `${phase}. ${sp.phases[phase - 1]}`;
+        document.getElementById("daily-goal-title").textContent = `Daily ${sp.name} Goal`;
+        svg.innerHTML = buildKulisapArtwork(sp.id, phase);
+      } else {
+        const sp = getSpeciesMeta("puno", companion.species);
+        label.textContent = `${phase}. ${PUNO_PHASES[phase - 1]}`;
+        document.getElementById("daily-goal-title").textContent = `Daily ${sp.name} Goal`;
+        svg.innerHTML = buildPunoArtwork(sp.id, phase);
+      }
+    }
+
+    function buildArtworkForCategory(kind, speciesId, phase) {
+      if (kind === "ibon") return buildIbonArtwork(speciesId, phase);
+      if (kind === "bukid") return buildBukidArtwork(speciesId, phase);
+      if (kind === "dagat") return buildDagatArtwork(speciesId, phase);
+      if (kind === "kulisap") return buildKulisapArtwork(speciesId, phase);
+      return buildPunoArtwork(speciesId, phase);
+    }
+
+    // --- Completed Days & Category Tabs ---
+    function computeCompletedDays() {
+      const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
+      const effectiveTodayMins = getEffectiveTodayMinutes();
+      const today = todayStr(0);
+
+      const minsByDay = {};
+      for (const s of state.sessions) {
+        if (!s.date) continue;
+        minsByDay[s.date] = (minsByDay[s.date] || 0) + (Number(s.durationMins) || 0);
+      }
+      minsByDay[today] = Math.max(minsByDay[today] || 0, effectiveTodayMins || 0);
+
+      const grouped = { puno: [], ibon: [], bukid: [], dagat: [], kulisap: [] };
+      const daysSorted = Object.keys(minsByDay).sort();
+
+      for (const day of daysSorted) {
+        const dayMins = minsByDay[day] || 0;
+        if (dayMins >= goalMins) {
+          const fallbackKind = state.settings.companionKind || "puno";
+          const fallbackSpecies = getDefaultSpeciesForKind(fallbackKind);
+          const entry = state.dayCompanions[day] || (
+            day === today ? getActiveTodayCompanion() : { kind: fallbackKind, species: fallbackSpecies }
+          );
+          const item = {
+            date: day,
+            species: entry.species,
+            goalMins,
+            loggedMins: Math.round(dayMins)
+          };
+          if (grouped[entry.kind]) grouped[entry.kind].push(item);
+          else grouped.puno.push(item);
+        }
+      }
+
+      return grouped;
+    }
+
+    function renderCategoryTab({
+      kind,
+      speciesList,
+      items,
+      headerCountId,
+      totalId,
+      speciesCountId,
+      goalTimeId,
+      subtitleId,
+      listId,
+      pillClass,
+      stripClass,
+      emptyNoun
+    }) {
+      const total = items.length;
+      const totalGoalMins = items.reduce((sum, x) => sum + x.goalMins, 0);
+
+      const bySpecies = {};
+      for (const sp of speciesList) bySpecies[sp.id] = [];
+      for (const it of items) {
+        if (!bySpecies[it.species]) bySpecies[it.species] = [];
+        bySpecies[it.species].push(it);
+      }
+
+      const activeSpeciesCount = speciesList.filter(sp => bySpecies[sp.id].length > 0).length;
+
+      document.getElementById(headerCountId).textContent = String(total);
+      document.getElementById(totalId).textContent = String(total);
+      document.getElementById(speciesCountId).textContent = `${activeSpeciesCount} / ${speciesList.length}`;
+      document.getElementById(goalTimeId).textContent = fmtDuration(totalGoalMins);
+      document.getElementById(subtitleId).textContent = `${total} ${emptyNoun}`;
+
+      const listEl = document.getElementById(listId);
+      listEl.innerHTML = speciesList.map(sp => {
+        const list = bySpecies[sp.id] || [];
+        const spGoalTotal = list.reduce((acc, item) => acc + item.goalMins, 0);
+        const cardsHtml = list.length
+          ? list.map(entry => `
+              <div class="mini-tree-item" title="${sp.name} (${entry.date}) • Goal: ${entry.goalMins}m">
+                <svg viewBox="0 0 130 120" width="54" height="50">${buildArtworkForCategory(kind, sp.id, 4)}</svg>
+                <span class="mini-tree-goal">${fmtDuration(entry.goalMins)}</span>
+                <span class="mini-tree-date">${entry.date.slice(5)}</span>
+              </div>
+            `).join("")
+          : `<div class="empty-state" style="width:100%; padding:12px 6px;">Wala pang ${sp.name} na natapos. Abutin ang 100% daily goal nang naka-pili ang ${sp.name}.</div>`;
+
+        return `
+          <div class="grove-card">
+            <div class="grove-header">
+              <div class="grove-title">
+                <span>${escapeHtml(sp.name)} • ${escapeHtml(sp.groupWord)}</span>
+                <span class="grove-count-pill ${pillClass}">${list.length}</span>
+              </div>
+              <span class="subtitle">Goal time: ${fmtDuration(spGoalTotal)}</span>
+            </div>
+            <div class="grove-trees-strip ${stripClass}">${cardsHtml}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderAllCategories(grouped) {
+      renderCategoryTab({
+        kind: "puno",
+        speciesList: PUNO_SPECIES,
+        items: grouped.puno,
+        headerCountId: "header-puno-count",
+        totalId: "puno-total",
+        speciesCountId: "puno-species-count",
+        goalTimeId: "puno-goal-time",
+        subtitleId: "puno-subtitle",
+        listId: "puno-grove-list",
+        pillClass: "",
+        stripClass: "",
+        emptyNoun: "puno"
+      });
+      renderCategoryTab({
+        kind: "ibon",
+        speciesList: IBON_SPECIES,
+        items: grouped.ibon,
+        headerCountId: "header-ibon-count",
+        totalId: "ibon-total",
+        speciesCountId: "ibon-species-count",
+        goalTimeId: "ibon-goal-time",
+        subtitleId: "ibon-subtitle",
+        listId: "ibon-grove-list",
+        pillClass: "bird-pill",
+        stripClass: "aviary-strip",
+        emptyNoun: "ibon"
+      });
+      renderCategoryTab({
+        kind: "bukid",
+        speciesList: BUKID_SPECIES,
+        items: grouped.bukid,
+        headerCountId: "header-bukid-count",
+        totalId: "bukid-total",
+        speciesCountId: "bukid-species-count",
+        goalTimeId: "bukid-goal-time",
+        subtitleId: "bukid-subtitle",
+        listId: "bukid-grove-list",
+        pillClass: "farm-pill",
+        stripClass: "pasture-strip",
+        emptyNoun: "hayop sa bukid"
+      });
+      renderCategoryTab({
+        kind: "dagat",
+        speciesList: DAGAT_SPECIES,
+        items: grouped.dagat,
+        headerCountId: "header-dagat-count",
+        totalId: "dagat-total",
+        speciesCountId: "dagat-species-count",
+        goalTimeId: "dagat-goal-time",
+        subtitleId: "dagat-subtitle",
+        listId: "dagat-grove-list",
+        pillClass: "aqua-pill",
+        stripClass: "marine-strip",
+        emptyNoun: "hayop dagat"
+      });
+      renderCategoryTab({
+        kind: "kulisap",
+        speciesList: KULISAP_SPECIES,
+        items: grouped.kulisap,
+        headerCountId: "header-kulisap-count",
+        totalId: "kulisap-total",
+        speciesCountId: "kulisap-species-count",
+        goalTimeId: "kulisap-goal-time",
+        subtitleId: "kulisap-subtitle",
+        listId: "kulisap-grove-list",
+        pillClass: "insect-pill",
+        stripClass: "insect-strip",
+        emptyNoun: "kulisap"
+      });
+    }
+
+    // --- Streaks & Daily Goal ---
+    function computeStreaks(effectiveTodayMins) {
+      const minsByDay = {};
+      const pagesByDay = {};
+      for (const s of state.sessions) {
+        minsByDay[s.date] = (minsByDay[s.date] || 0) + (Number(s.durationMins) || 0);
+        pagesByDay[s.date] = (pagesByDay[s.date] || 0) + (Number(s.pages) || 0);
+      }
+
+      const today = todayStr(0);
+      minsByDay[today] = Math.max(minsByDay[today] || 0, effectiveTodayMins || 0);
+
+      const qualifies = (day) => {
+        const m = minsByDay[day] || 0;
+        const p = pagesByDay[day] || 0;
+        return m >= state.settings.dailyGoalMins || p >= state.settings.dailyGoalPages;
+      };
+
+      const yesterday = todayStr(-1);
+      let current = 0;
+      let cursor = qualifies(today) ? today : (qualifies(yesterday) ? yesterday : null);
+
+      if (cursor) {
+        let offset = cursor === today ? 0 : -1;
+        while (qualifies(todayStr(offset))) {
+          current++;
+          offset--;
+        }
+      }
+
+      const qualifyingDays = Object.keys(minsByDay).filter(qualifies).sort();
+      let best = 0;
+      let run = 0;
+      let prevDate = null;
+
+      for (const ds of qualifyingDays) {
+        if (!prevDate) {
+          run = 1;
+        } else {
+          const d1 = new Date(prevDate + "T00:00:00");
+          const d2 = new Date(ds + "T00:00:00");
+          const diffDays = Math.round((d2 - d1) / 86400000);
+          run = diffDays === 1 ? run + 1 : 1;
+        }
+        if (run > best) best = run;
+        prevDate = ds;
+      }
+
+      return { current, best: Math.max(best, current) };
+    }
+
+    function syncCompanionAndGoal() {
+      const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
+      const effectiveTodayMins = getEffectiveTodayMinutes();
+      const rawPct = (effectiveTodayMins / goalMins) * 100;
+      const pctDisplay = Math.min(100, Math.round(rawPct));
+      const barWidth = Math.min(100, rawPct);
+      const companion = getActiveTodayCompanion();
+
+      const { current, best } = computeStreaks(effectiveTodayMins);
+
+      document.getElementById("current-streak").textContent = `${current}d`;
+      document.getElementById("best-streak").textContent = `${best}d`;
+      document.getElementById("today-goal-pct").textContent = `${pctDisplay}%`;
+      document.getElementById("today-progress-bar").style.width = `${barWidth.toFixed(2)}%`;
+      document.getElementById("today-goal-text").textContent = `${Math.floor(effectiveTodayMins)}m / ${goalMins}m`;
+
+      renderCompanion(effectiveTodayMins, goalMins, companion);
+      renderAllCategories(computeCompletedDays());
+    }
+
+    // --- Line Chart Renderer ---
+    function renderLineChart(filteredSessions, tf) {
+      const container = document.getElementById("tally-line-chart");
+      const caption = document.getElementById("chart-caption");
+      const metricLabel = activeChartMetric === "pages" ? "Pages" : "Minutes";
+      const tfNames = { day: "Today", week: "This Week", month: "This Month", year: "This Year", all: "All-Time" };
+      caption.textContent = `Cumulative ${metricLabel} (${tfNames[tf]})`;
+
+      const getVal = (s) => activeChartMetric === "pages" ? (Number(s.pages) || 0) : (Number(s.durationMins) || 0);
+
+      let points = [];
+      const now = new Date();
+
+      if (tf === "day") {
+        const sorted = [...filteredSessions].sort((a, b) => (a.startTime || "00:00").localeCompare(b.startTime || "00:00"));
+        let cum = 0;
+        points.push({ label: "Start", val: 0 });
+        for (const s of sorted) {
+          cum += getVal(s);
+          points.push({ label: s.startTime || "", val: cum });
+        }
+        if (activeChartMetric === "minutes" && state.timer.status !== "idle" && (state.timer.startedDate || todayStr(0)) === todayStr(0)) {
+          cum += Math.floor(getElapsedMs() / 60000);
+          points.push({ label: "Live", val: cum });
+        }
+        if (points.length === 1) points.push({ label: "Now", val: 0 });
+      } else if (tf === "week") {
+        const map = {};
+        for (const s of filteredSessions) map[s.date] = (map[s.date] || 0) + getVal(s);
+        let cum = 0;
+        const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+        for (let i = 6; i >= 0; i--) {
+          const d = new Date(now);
+          d.setDate(now.getDate() - i);
+          const ds = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+          cum += (map[ds] || 0);
+          points.push({ label: dayNames[d.getDay()], val: cum });
+        }
+      } else if (tf === "month") {
+        const map = {};
+        for (const s of filteredSessions) map[s.date] = (map[s.date] || 0) + getVal(s);
+        const daysInMonth = new Date(now.getFullYear(), now.getMonth() + 1, 0).getDate();
+        let cum = 0;
+        for (let day = 1; day <= daysInMonth; day++) {
+          const ds = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+          cum += (map[ds] || 0);
+          points.push({ label: String(day), val: cum });
+        }
+      } else if (tf === "year") {
+        const map = {};
+        for (const s of filteredSessions) {
+          const m = (s.date || "").slice(0, 7);
+          map[m] = (map[m] || 0) + getVal(s);
+        }
+        const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        let cum = 0;
+        for (let mIdx = 0; mIdx < 12; mIdx++) {
+          const key = `${now.getFullYear()}-${String(mIdx + 1).padStart(2, "0")}`;
+          cum += (map[key] || 0);
+          points.push({ label: months[mIdx], val: cum });
+        }
+      } else {
+        const map = {};
+        for (const s of filteredSessions) {
+          if (s.date) map[s.date] = (map[s.date] || 0) + getVal(s);
+        }
+        const dates = Object.keys(map).sort();
+        let cum = 0;
+        if (!dates.length) {
+          points = [{ label: "Start", val: 0 }, { label: "Now", val: 0 }];
+        } else {
+          for (const ds of dates) {
+            cum += map[ds];
+            points.push({ label: ds.slice(5), val: cum });
+          }
+        }
+      }
+
+      const W = 460;
+      const H = 135;
+      const padL = 34;
+      const padR = 12;
+      const padT = 12;
+      const padB = 22;
+      const plotW = W - padL - padR;
+      const plotH = H - padT - padB;
+
+      const maxVal = Math.max(1, ...points.map(p => p.val));
+      const coords = points.map((p, idx) => {
+        const x = padL + (points.length === 1 ? plotW / 2 : (idx / (points.length - 1)) * plotW);
+        const y = padT + plotH - (p.val / maxVal) * plotH;
+        return { ...p, x, y };
+      });
+
+      const linePath = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L${coords[coords.length - 1].x.toFixed(1)},${(padT + plotH).toFixed(1)} L${coords[0].x.toFixed(1)},${(padT + plotH).toFixed(1)} Z`;
+
+      const labelIndices = new Set([0, Math.floor((coords.length - 1) / 2), coords.length - 1]);
+      const xLabels = coords.filter((_, i) => labelIndices.has(i)).map(c =>
+        `<text x="${c.x.toFixed(1)}" y="${H - 4}" fill="#94a3b8" font-size="10" text-anchor="middle">${c.label}</text>`
+      ).join("");
+
+      const dots = coords.length <= 15
+        ? coords.map(c => `<circle cx="${c.x.toFixed(1)}" cy="${c.y.toFixed(1)}" r="3" fill="#38bdf8" />`).join("")
+        : `<circle cx="${coords[coords.length - 1].x.toFixed(1)}" cy="${coords[coords.length - 1].y.toFixed(1)}" r="3.5" fill="#10b981" />`;
+
+      container.innerHTML = `
+        <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="readlogAreaGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32" />
+              <stop offset="100%" stop-color="#10b981" stop-opacity="0.02" />
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${padT}" x2="${W - padR}" y2="${padT}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${padT + plotH / 2}" x2="${W - padR}" y2="${padT + plotH / 2}" stroke="rgba(148,163,184,0.14)" stroke-dasharray="3,3" />
+          <line x1="${padL}" y1="${padT + plotH}" x2="${W - padR}" y2="${padT + plotH}" stroke="rgba(148,163,184,0.22)" />
+          <text x="${padL - 6}" y="${padT + 4}" fill="#94a3b8" font-size="10" text-anchor="end">${maxVal}</text>
+          <text x="${padL - 6}" y="${padT + plotH + 3}" fill="#94a3b8" font-size="10" text-anchor="end">0</text>
+          <path d="${areaPath}" fill="url(#readlogAreaGrad)" />
+          <path d="${linePath}" fill="none" stroke="#38bdf8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+          ${dots}
+          ${xLabels}
+        </svg>
+      `;
+    }
+
+    // --- Tallies ---
+    function filterSessionsByTimeframe(tf) {
+      const now = new Date();
+      const today = todayStr(0);
+
+      if (tf === "day") {
+        return { list: state.sessions.filter(s => s.date === today), label: "Today", spanDays: 1 };
+      }
+      if (tf === "week") {
+        const start = new Date(now);
+        start.setDate(now.getDate() - 6);
+        const startStr = `${start.getFullYear()}-${String(start.getMonth() + 1).padStart(2, "0")}-${String(start.getDate()).padStart(2, "0")}`;
+        return { list: state.sessions.filter(s => s.date >= startStr && s.date <= today), label: "Last 7 Days", spanDays: 7 };
+      }
+      if (tf === "month") {
+        const prefix = today.slice(0, 7);
+        const daysElapsed = now.getDate();
+        return { list: state.sessions.filter(s => (s.date || "").startsWith(prefix)), label: "This Month", spanDays: daysElapsed };
+      }
+      if (tf === "year") {
+        const prefix = today.slice(0, 4);
+        const startOfYear = new Date(now.getFullYear(), 0, 1);
+        const daysElapsed = Math.max(1, Math.floor((now - startOfYear) / 86400000) + 1);
+        return { list: state.sessions.filter(s => (s.date || "").startsWith(prefix)), label: "This Year", spanDays: daysElapsed };
+      }
+      const uniqueDays = new Set(state.sessions.map(s => s.date)).size || 1;
+      return { list: [...state.sessions], label: "All-Time", spanDays: uniqueDays };
+    }
+
+    function renderTallies() {
+      const { list, label, spanDays } = filterSessionsByTimeframe(activeTimeframe);
+      document.getElementById("tally-range-label").textContent = label;
+      renderLineChart(list, activeTimeframe);
+
+      const totalMins = list.reduce((sum, s) => sum + (Number(s.durationMins) || 0), 0);
+      const totalPages = list.reduce((sum, s) => sum + (Number(s.pages) || 0), 0);
+      const count = list.length;
+      const avgMins = count ? Math.round(totalMins / count) : 0;
+      const pace = totalMins > 0 ? ((totalPages / totalMins) * 60).toFixed(1) : "0.0";
+
+      const focusVals = list.map(s => Number(s.focus)).filter(n => n >= 1 && n <= 3);
+      const avgFocus = focusVals.length
+        ? (focusVals.reduce((a, b) => a + b, 0) / focusVals.length).toFixed(1) + " / 3"
+        : "—";
+
+      const activeDays = new Set(list.map(s => s.date)).size;
+      const dailyAvg = Math.round(totalMins / Math.max(1, spanDays));
+
+      const tod = { morning: 0, afternoon: 0, evening: 0, night: 0 };
+      for (const s of list) {
+        const hr = parseInt((s.startTime || "12:00").split(":")[0], 10);
+        const m = Number(s.durationMins) || 0;
+        if (hr >= 5 && hr < 12) tod.morning += m;
+        else if (hr >= 12 && hr < 17) tod.afternoon += m;
+        else if (hr >= 17 && hr < 21) tod.evening += m;
+        else tod.night += m;
+      }
+
+      document.getElementById("tally-time").textContent = fmtDuration(totalMins);
+      document.getElementById("tally-sessions").textContent = `${count} ${count === 1 ? "session" : "sessions"}`;
+      document.getElementById("tally-pages").textContent = String(totalPages);
+      document.getElementById("tally-pace").textContent = `${pace} pages/hr`;
+      document.getElementById("tally-avg").textContent = fmtDuration(avgMins);
+      document.getElementById("tally-focus").textContent = `Avg focus: ${avgFocus}`;
+      document.getElementById("tally-daily-avg").textContent = fmtDuration(dailyAvg);
+      document.getElementById("tally-active-days").textContent = `${activeDays} active ${activeDays === 1 ? "day" : "days"}`;
+
+      document.getElementById("tod-morning").textContent = fmtDuration(tod.morning);
+      document.getElementById("tod-afternoon").textContent = fmtDuration(tod.afternoon);
+      document.getElementById("tod-evening").textContent = fmtDuration(tod.evening);
+      document.getElementById("tod-night").textContent = fmtDuration(tod.night);
+    }
+
+    // --- Bookshelf ---
+    function statusLabel(st) {
+      if (st === "reading") return "Reading";
+      if (st === "dnf") return "DNF";
+      return "Haven't Read";
+    }
+
+    function getOrderedBooks() {
+      return [...state.books].sort((a, b) => (b.lastReadAt || 0) - (a.lastReadAt || 0));
+    }
+
+    function escapeHtml(str) {
+      return String(str || "").replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function renderBookshelf() {
+      const wrap = document.getElementById("bookshelf-list");
+      const ordered = getOrderedBooks();
+      if (!ordered.length) {
+        wrap.innerHTML = `<div class="empty-state">No books on your shelf yet. Tap "+ Add Book" to start tracking.</div>`;
+        return;
+      }
+
+      wrap.innerHTML = ordered.map(b => {
+        const totalPages = Math.max(1, Number(b.totalPages) || 1);
+        const pagesRead = Math.max(0, Math.min(totalPages, Number(b.pagesRead) || 0));
+        const pct = Math.min(100, Math.round((pagesRead / totalPages) * 100));
+        const chaptersText = Number(b.totalChapters) > 0 ? ` • ${b.totalChapters} ch` : "";
+        const authorLine = b.author ? `<div class="book-author">${escapeHtml(b.author)}</div>` : "";
+        return `
+          <div class="book-card">
+            <div class="book-top">
+              <div>
+                <div class="book-name">${escapeHtml(b.title)}</div>
+                ${authorLine}
+                <div class="book-meta">
+                  <span class="status-pill status-${b.status || "reading"}">${statusLabel(b.status)}</span>
+                  <span>${escapeHtml(b.genre || "General")}${chaptersText}</span>
+                </div>
+              </div>
+              <div class="book-pct">${pct}%</div>
+            </div>
+            <div class="book-prog-wrap">
+              <div class="book-prog-fill" style="width:${pct}%"></div>
+            </div>
+            <div class="book-footer">
+              <span>${pagesRead} / ${totalPages} pages</span>
+              <div class="book-actions">
+                <button class="link-btn" onclick="quickAddPage('${b.id}')">+1p</button>
+                <button class="link-btn" onclick="openEditBookModal('${b.id}')">Edit</button>
+                <button class="link-btn danger" onclick="deleteBook('${b.id}')">Remove</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.quickAddPage = function(bookId) {
+      const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
+      book.pagesRead = Math.min(Number(book.totalPages) || 9999, (Number(book.pagesRead) || 0) + 1);
+      book.lastReadAt = Date.now();
+      saveState();
+      renderAll();
+    };
+
+    window.deleteBook = function(bookId) {
+      state.books = state.books.filter(b => b.id !== bookId);
+      saveState();
+      renderAll();
+    };
+
+    // --- Recent Sessions ---
+    function renderSessions() {
+      const listEl = document.getElementById("session-list");
+      document.getElementById("total-logged-count").textContent = `${state.sessions.length} total`;
+
+      if (!state.sessions.length) {
+        listEl.innerHTML = `<div class="empty-state">No reading sessions logged yet. Use the timer above or tap "+ Manual".</div>`;
+        return;
+      }
+
+      const sorted = [...state.sessions].sort((a, b) => {
+        const da = `${a.date || ""}T${a.startTime || "00:00"}`;
+        const db = `${b.date || ""}T${b.startTime || "00:00"}`;
+        return db.localeCompare(da);
+      });
+
+      listEl.innerHTML = sorted.slice(0, 25).map(s => {
+        const chapBadge = s.chapter ? `<span class="badge blue">Ch. ${escapeHtml(s.chapter)}</span>` : "";
+        const ctxBadge = s.context ? `<span class="badge">${escapeHtml(s.context)}</span>` : "";
+        const pagesBadge = Number(s.pages) > 0 ? `<span class="badge green">+${s.pages}p</span>` : "";
+        const authorSub = s.bookAuthor ? ` (${escapeHtml(s.bookAuthor)})` : "";
+        return `
+          <div class="session-item">
+            <div class="session-main">
+              <div class="session-title">${escapeHtml(s.bookTitle || "General Reading")}${authorSub}</div>
+              <div class="session-sub">${s.date} • ${s.startTime || ""} • ${escapeHtml(s.format || "Physical")}</div>
+              <div class="session-badges">
+                ${pagesBadge}
+                ${chapBadge}
+                ${ctxBadge}
+              </div>
+            </div>
+            <div class="session-right">
+              <div class="session-dur">${fmtDuration(s.durationMins)}</div>
+              <button class="del-btn" onclick="deleteSession('${s.id}')">Delete</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    window.deleteSession = function(id) {
+      state.sessions = state.sessions.filter(s => s.id !== id);
+      saveState();
+      renderAll();
+    };
+
+    // --- Timer Logic ---
+    function updateTimerUI() {
+      const elapsedMs = getElapsedMs();
+      const elapsedSecs = Math.floor(elapsedMs / 1000);
+      const elapsedMinsFloat = elapsedMs / 60000;
+      const targetMins = Math.max(0, Number(state.settings.sessionGoalMins) || 0);
+
+      const clockEl = document.getElementById("timer-clock");
+      const badgeEl = document.getElementById("timer-status-badge");
+      const startBtn = document.getElementById("btn-start-pause");
+      const finishBtn = document.getElementById("btn-finish");
+      const metaEl = document.getElementById("timer-started-label");
+      const goalStatusEl = document.getElementById("session-goal-status");
+      const progFillEl = document.getElementById("session-prog-fill");
+
+      clockEl.textContent = fmtClock(elapsedSecs);
+      clockEl.classList.remove("running", "goal-hit");
+
+      if (targetMins > 0) {
+        const pct = Math.min(100, (elapsedMinsFloat / targetMins) * 100);
+        progFillEl.style.width = `${pct}%`;
+        const remMins = Math.ceil(targetMins - elapsedMinsFloat);
+        if (elapsedMinsFloat >= targetMins) {
+          goalStatusEl.textContent = "Target reached!";
+          goalStatusEl.style.color = "var(--amber)";
+          if (state.timer.status === "running") clockEl.classList.add("goal-hit");
+        } else {
+          goalStatusEl.textContent = `${remMins}m left`;
+          goalStatusEl.style.color = "var(--accent)";
+          if (state.timer.status === "running") clockEl.classList.add("running");
+        }
+      } else {
+        progFillEl.style.width = "0%";
+        goalStatusEl.textContent = "Open timer";
+        goalStatusEl.style.color = "var(--text-muted)";
+        if (state.timer.status === "running") clockEl.classList.add("running");
+      }
+
+      if (state.timer.status === "running") {
+        badgeEl.textContent = "Reading";
+        startBtn.textContent = "Pause";
+        startBtn.className = "btn btn-pause";
+        finishBtn.disabled = false;
+        metaEl.textContent = `Started at ${state.timer.startedAt || nowTimeStr()}`;
+      } else if (state.timer.status === "paused") {
+        badgeEl.textContent = "Paused";
+        startBtn.textContent = "Resume";
+        startBtn.className = "btn btn-primary";
+        finishBtn.disabled = false;
+        metaEl.textContent = `Paused • Started at ${state.timer.startedAt || nowTimeStr()}`;
+      } else {
+        badgeEl.textContent = "Ready";
+        startBtn.textContent = "Start Reading";
+        startBtn.className = "btn btn-primary";
+        finishBtn.disabled = true;
+        metaEl.textContent = "Tap Start when you open your book";
+      }
+
+      syncCompanionAndGoal();
+    }
+
+    document.getElementById("btn-start-pause").addEventListener("click", () => {
+      if (state.timer.status === "idle") {
+        const cur = getActiveTodayCompanion();
+        state.timer.status = "running";
+        state.timer.startedAt = nowTimeStr();
+        state.timer.startedDate = todayStr(0);
+        state.timer.accumulatedMs = 0;
+        state.timer.lastTickAt = Date.now();
+        setTodayCompanion(cur.kind, cur.species);
+      } else if (state.timer.status === "running") {
+        state.timer.accumulatedMs = getElapsedMs();
+        state.timer.lastTickAt = null;
+        state.timer.status = "paused";
+      } else if (state.timer.status === "paused") {
+        if (!state.timer.startedDate) state.timer.startedDate = todayStr(0);
+        state.timer.status = "running";
+        state.timer.lastTickAt = Date.now();
+      }
+      saveState();
+      updateTimerUI();
+    });
+
+    document.getElementById("btn-finish").addEventListener("click", () => {
+      const elapsedMs = getElapsedMs();
+      const mins = Math.max(1, Math.round(elapsedMs / 60000));
+      state.timer.status = "paused";
+      state.timer.accumulatedMs = elapsedMs;
+      state.timer.lastTickAt = null;
+      saveState();
+      updateTimerUI();
+      openLogModal("timer", mins, state.timer.startedAt || nowTimeStr());
+    });
+
+    setInterval(() => {
+      if (state.timer.status === "running") updateTimerUI();
+    }, 1000);
+
+    // Main Tab Switcher
+    const ALL_TABS = ["tracker", "puno", "ibon", "bukid", "dagat", "kulisap"];
+    document.querySelectorAll("#main-tabs .main-tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeTab = btn.dataset.tab;
+        document.querySelectorAll("#main-tabs .main-tab-btn").forEach(b => b.classList.toggle("active", b.dataset.tab === activeTab));
+        for (const t of ALL_TABS) {
+          document.getElementById(`tab-${t}`).classList.toggle("active", t === activeTab);
+        }
+        renderAllCategories(computeCompletedDays());
+      });
+    });
+
+    // Companion Kind & Species Controls
+    const KIND_LABELS = {
+      puno: "Puno",
+      ibon: "Ibon",
+      bukid: "Bukid",
+      dagat: "Dagat",
+      kulisap: "Kulisap"
+    };
+
+    function syncSpeciesDropdownForKind(kind, selectedSpecies) {
+      const sel = document.getElementById("companion-species-select");
+      const lbl = document.getElementById("species-picker-label");
+      const list = getSpeciesListForKind(kind);
+      lbl.textContent = KIND_LABELS[kind] || "Puno";
+      sel.innerHTML = list.map(item => `<option value="${item.id}">${escapeHtml(item.name)}</option>`).join("");
+      const valid = list.some(i => i.id === selectedSpecies) ? selectedSpecies : list[0].id;
+      sel.value = valid;
+      return valid;
+    }
+
+    document.querySelectorAll("#companion-kind-toggle .kind-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const kind = btn.dataset.kind;
+        const species = getDefaultSpeciesForKind(kind);
+        setTodayCompanion(kind, species);
+        saveState();
+        renderCompanionSelectorUI();
+        syncCompanionAndGoal();
+      });
+    });
+
+    document.getElementById("companion-species-select").addEventListener("change", (e) => {
+      const cur = getActiveTodayCompanion();
+      setTodayCompanion(cur.kind, e.target.value);
+      saveState();
+      syncCompanionAndGoal();
+    });
+
+    function renderCompanionSelectorUI() {
+      const cur = getActiveTodayCompanion();
+      document.querySelectorAll("#companion-kind-toggle .kind-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.kind === cur.kind);
+      });
+      syncSpeciesDropdownForKind(cur.kind, cur.species);
+    }
+
+    // --- Modals & Forms ---
+    function populateBookSelect(selectedId = "") {
+      const sel = document.getElementById("inp-book-select");
+      const ordered = getOrderedBooks();
+      const opts = ordered.map(b => {
+        const authorPart = b.author ? ` — ${b.author}` : "";
+        return `<option value="${b.id}">${escapeHtml(b.title)}${escapeHtml(authorPart)} (${b.pagesRead || 0}/${b.totalPages || "?"}p)</option>`;
+      });
+      opts.push(`<option value="__other__">Other / Unlisted Book</option>`);
+      sel.innerHTML = opts.join("");
+      if (selectedId) sel.value = selectedId;
+      else if (ordered.length) sel.value = ordered[0].id;
+    }
+
+    function openLogModal(mode, durationMins = 20, startTime = nowTimeStr()) {
+      modalMode = mode;
+      document.getElementById("log-modal-heading").textContent =
+        mode === "timer" ? "Finish & Log Session" : "Log Manual Session";
+      document.getElementById("inp-date").value = todayStr(0);
+      document.getElementById("inp-start").value = startTime;
+      document.getElementById("inp-duration").value = durationMins;
+      document.getElementById("inp-pages").value = "";
+      document.getElementById("inp-chapter").value = "";
+      document.getElementById("btn-discard-timer").style.display = mode === "timer" ? "inline-flex" : "none";
+      populateBookSelect();
+      document.getElementById("log-modal").classList.add("open");
+    }
+
+    function resetTimerToIdle() {
+      state.timer = { status: "idle", startedAt: null, startedDate: null, accumulatedMs: 0, lastTickAt: null };
+      saveState();
+      updateTimerUI();
+    }
+
+    document.getElementById("open-manual-btn").addEventListener("click", () => {
+      openLogModal("manual", state.settings.sessionGoalMins || 20, nowTimeStr());
+    });
+
+    document.getElementById("close-log-modal").addEventListener("click", () => {
+      document.getElementById("log-modal").classList.remove("open");
+    });
+
+    document.getElementById("btn-discard-timer").addEventListener("click", () => {
+      document.getElementById("log-modal").classList.remove("open");
+      resetTimerToIdle();
+    });
+
+    document.querySelectorAll("#context-chips .choice-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        document.querySelectorAll("#context-chips .choice-chip").forEach(c => c.classList.remove("selected"));
+        chip.classList.add("selected");
+      });
+    });
+
+    document.getElementById("session-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const date = document.getElementById("inp-date").value || todayStr(0);
+      const startTime = document.getElementById("inp-start").value || nowTimeStr();
+      const durationMins = Math.max(1, parseInt(document.getElementById("inp-duration").value, 10) || 1);
+      const pages = Math.max(0, parseInt(document.getElementById("inp-pages").value, 10) || 0);
+      const bookId = document.getElementById("inp-book-select").value;
+      const chapter = document.getElementById("inp-chapter").value.trim();
+      const selectedChip = document.querySelector("#context-chips .choice-chip.selected");
+      const context = selectedChip ? selectedChip.dataset.val : "";
+      const format = document.getElementById("inp-format").value;
+      const focus = parseInt(document.getElementById("inp-focus").value, 10) || 2;
+
+      let bookTitle = "General Reading";
+      let bookAuthor = "";
+      if (bookId && bookId !== "__other__") {
+        const bk = state.books.find(b => b.id === bookId);
+        if (bk) {
+          bookTitle = bk.title;
+          bookAuthor = bk.author || "";
+          bk.lastReadAt = Date.now();
+          if (pages > 0) {
+            bk.pagesRead = Math.min(Number(bk.totalPages) || 99999, (Number(bk.pagesRead) || 0) + pages);
+          }
+          if (bk.status === "havent_read") bk.status = "reading";
+        }
+      }
+
+      if (!state.dayCompanions[date]) {
+        const cur = getActiveTodayCompanion();
+        state.dayCompanions[date] = { kind: cur.kind, species: cur.species };
+      }
+
+      state.sessions.push({
+        id: "s_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        date,
+        startTime,
+        durationMins,
+        pages,
+        bookId,
+        bookTitle,
+        bookAuthor,
+        chapter,
+        context,
+        format,
+        focus
+      });
+
+      if (modalMode === "timer") resetTimerToIdle();
+      else saveState();
+
+      document.getElementById("log-modal").classList.remove("open");
+      renderAll();
+    });
+
+    // Book Modal
+    document.getElementById("open-add-book-btn").addEventListener("click", () => {
+      document.getElementById("book-modal-heading").textContent = "Add Book to Bookshelf";
+      document.getElementById("book-edit-id").value = "";
+      document.getElementById("book-title").value = "";
+      document.getElementById("book-author").value = "";
+      document.getElementById("book-genre").value = "";
+      document.getElementById("book-status").value = "reading";
+      document.getElementById("book-total-chapters").value = "";
+      document.getElementById("book-total-pages").value = "";
+      document.getElementById("book-pages-read").value = "0";
+      document.getElementById("book-modal").classList.add("open");
+    });
+
+    window.openEditBookModal = function(bookId) {
+      const bk = state.books.find(b => b.id === bookId);
+      if (!bk) return;
+      document.getElementById("book-modal-heading").textContent = "Edit Book";
+      document.getElementById("book-edit-id").value = bk.id;
+      document.getElementById("book-title").value = bk.title || "";
+      document.getElementById("book-author").value = bk.author || "";
+      document.getElementById("book-genre").value = bk.genre || "";
+      document.getElementById("book-status").value = bk.status || "reading";
+      document.getElementById("book-total-chapters").value = bk.totalChapters || "";
+      document.getElementById("book-total-pages").value = bk.totalPages || 100;
+      document.getElementById("book-pages-read").value = bk.pagesRead || 0;
+      document.getElementById("book-modal").classList.add("open");
+    };
+
+    document.getElementById("close-book-modal").addEventListener("click", () => {
+      document.getElementById("book-modal").classList.remove("open");
+    });
+
+    document.getElementById("book-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const editId = document.getElementById("book-edit-id").value;
+      const title = document.getElementById("book-title").value.trim();
+      const author = document.getElementById("book-author").value.trim();
+      const genre = document.getElementById("book-genre").value.trim() || "General";
+      const status = document.getElementById("book-status").value;
+      const totalChapters = Math.max(0, parseInt(document.getElementById("book-total-chapters").value, 10) || 0);
+      const totalPages = Math.max(1, parseInt(document.getElementById("book-total-pages").value, 10) || 1);
+      const pagesRead = Math.max(0, Math.min(totalPages, parseInt(document.getElementById("book-pages-read").value, 10) || 0));
+
+      if (!title) return;
+
+      if (editId) {
+        const bk = state.books.find(b => b.id === editId);
+        if (bk) {
+          bk.title = title;
+          bk.author = author;
+          bk.genre = genre;
+          bk.status = status;
+          bk.totalChapters = totalChapters;
+          bk.totalPages = totalPages;
+          bk.pagesRead = pagesRead;
+          bk.lastReadAt = Date.now();
+        }
+      } else {
+        state.books.push({
+          id: "b_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          title,
+          author,
+          genre,
+          status,
+          totalChapters,
+          totalPages,
+          pagesRead,
+          lastReadAt: Date.now()
+        });
+      }
+
+      saveState();
+      document.getElementById("book-modal").classList.remove("open");
+      renderAll();
+    });
+
+    // Settings & Backup Modal
+    document.getElementById("open-settings-btn").addEventListener("click", () => {
+      document.getElementById("set-goal-mins").value = state.settings.dailyGoalMins;
+      document.getElementById("set-goal-pages").value = state.settings.dailyGoalPages;
+      document.getElementById("set-session-mins").value = state.settings.sessionGoalMins;
+      document.getElementById("settings-modal").classList.add("open");
+    });
+
+    document.getElementById("close-settings-modal").addEventListener("click", () => {
+      document.getElementById("settings-modal").classList.remove("open");
+    });
+
+    document.getElementById("btn-save-settings").addEventListener("click", () => {
+      state.settings.dailyGoalMins = Math.max(1, parseInt(document.getElementById("set-goal-mins").value, 10) || 60);
+      state.settings.dailyGoalPages = Math.max(1, parseInt(document.getElementById("set-goal-pages").value, 10) || 10);
+      state.settings.sessionGoalMins = Math.max(0, parseInt(document.getElementById("set-session-mins").value, 10) || 20);
+      saveState();
+      document.getElementById("settings-modal").classList.remove("open");
+      renderAll();
+    });
+
+    document.getElementById("quick-daily-mins").addEventListener("change", (e) => {
+      state.settings.dailyGoalMins = Math.max(1, parseInt(e.target.value, 10) || 60);
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById("session-target-mins").addEventListener("change", (e) => {
+      state.settings.sessionGoalMins = Math.max(0, parseInt(e.target.value, 10) || 0);
+      saveState();
+      updateTimerUI();
+    });
+
+    document.querySelectorAll("#timeframe-tabs .tf-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#timeframe-tabs .tf-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeTimeframe = btn.dataset.tf;
+        renderTallies();
+      });
+    });
+
+    document.querySelectorAll("#chart-metric-toggle .metric-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#chart-metric-toggle .metric-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeChartMetric = btn.dataset.metric;
+        renderTallies();
+      });
+    });
+
+    function downloadFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      downloadFile(`readlog-ph-backup-${todayStr(0)}.json`, JSON.stringify(state, null, 2), "application/json");
+    });
+
+    document.getElementById("btn-export-csv").addEventListener("click", () => {
+      const headers = ["id", "date", "startTime", "durationMins", "pages", "bookTitle", "bookAuthor", "chapter", "context", "format", "focus"];
+      const rows = state.sessions.map(s => headers.map(h => `"${String(s[h] ?? "").replace(/"/g, '""')}"`).join(","));
+      downloadFile(`readlog-ph-sessions-${todayStr(0)}.csv`, [headers.join(","), ...rows].join("
+"), "text/csv");
+    });
+
+    document.getElementById("inp-import-json").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (imported && Array.isArray(imported.sessions)) {
+            const def = defaultState();
+            state = {
+              settings: { ...def.settings, ...(imported.settings || {}) },
+              dayCompanions: (imported.dayCompanions && typeof imported.dayCompanions === "object") ? imported.dayCompanions : {},
+              books: Array.isArray(imported.books) ? imported.books : [],
+              sessions: imported.sessions,
+              timer: def.timer
+            };
+            saveState();
+            renderAll();
+            document.getElementById("settings-modal").classList.remove("open");
+          }
+        } catch {}
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    function renderAll() {
+      const now = new Date();
+      document.getElementById("header-date").textContent = now.toLocaleDateString(undefined, {
+        weekday: "short", month: "short", day: "numeric"
+      });
+
+      const goalMins = Math.max(1, Number(state.settings.dailyGoalMins) || 60);
+      document.getElementById("quick-daily-mins").value = goalMins;
+      document.getElementById("session-target-mins").value = state.settings.sessionGoalMins;
+
+      renderCompanionSelectorUI();
+      updateTimerUI();
+      renderBookshelf();
+      renderTallies();
+      renderSessions();
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
